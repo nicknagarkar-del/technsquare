@@ -1,0 +1,740 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Slate/Charcoal base with Emerald/Teal accents */
+    --background: 0.98 0.005 240;
+    --foreground: 0.1 0.02 240;
+
+    --card: 0.98 0.005 240;
+    --card-foreground: 0.1 0.02 240;
+
+    --popover: 0.98 0.005 240;
+    --popover-foreground: 0.1 0.02 240;
+
+    /* Emerald/Teal primary */
+    --primary: 0.65 0.2 200;
+    --primary-foreground: 0.98 0.005 200;
+
+    --secondary: 0.95 0.01 240;
+    --secondary-foreground: 0.15 0.01 240;
+
+    --muted: 0.93 0.01 240;
+    --muted-foreground: 0.5 0.01 240;
+
+    --accent: 0.65 0.2 200;
+    --accent-foreground: 0.98 0.005 200;
+
+    --destructive: 0.55 0.22 25;
+    --destructive-foreground: 0.98 0.005 25;
+
+    --border: 0.9 0.008 240;
+    --input: 0.9 0.008 240;
+    --ring: 0.65 0.2 200;
+
+    --chart-1: 0.65 0.2 200;
+    --chart-2: 0.5 0.18 25;
+    --chart-3: 0.6 0.16 160;
+    --chart-4: 0.7 0.15 85;
+    --chart-5: 0.55 0.17 330;
+  }
+
+  .dark {
+    --background: 0.1 0.02 240;
+    --foreground: 0.95 0.01 240;
+
+    --card: 0.12 0.02 240;
+    --card-foreground: 0.95 0.01 240;
+
+    --popover: 0.12 0.02 240;
+    --popover-foreground: 0.95 0.01 240;
+
+    /* Brighter emerald/teal for dark mode */
+    --primary: 0.7 0.22 190;
+    --primary-foreground: 0.1 0.02 190;
+
+    --secondary: 0.18 0.015 240;
+    --secondary-foreground: 0.9 0.01 240;
+
+    --muted: 0.22 0.015 240;
+    --muted-foreground: 0.65 0.01 240;
+
+    --accent: 0.7 0.22 190;
+    --accent-foreground: 0.1 0.02 190;
+
+    --destructive: 0.6 0.24 25;
+    --destructive-foreground: 0.95 0.01 25;
+
+    --border: 0.2 0.02 240;
+    --input: 0.2 0.02 240;
+    --ring: 0.7 0.22 190;
+
+    --chart-1: 0.7 0.22 190;
+    --chart-2: 0.6 0.2 25;
+    --chart-3: 0.65 0.18 160;
+    --chart-4: 0.75 0.17 85;
+    --chart-5: 0.6 0.19 330;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1 {
+    @apply text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight;
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  h2 {
+    @apply text-4xl md:text-5xl font-bold tracking-tight leading-snug;
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  h3 {
+    @apply text-2xl md:text-3xl font-bold tracking-tight;
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  h4 {
+    @apply text-xl md:text-2xl font-semibold tracking-tight;
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  h5 {
+    @apply text-base md:text-lg font-semibold tracking-wide uppercase;
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  h6 {
+    @apply text-sm font-semibold tracking-widest uppercase;
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  body {
+    font-family: "DM Sans", system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .container {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Typography utilities */
+  .text-hero {
+    @apply text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight;
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  .text-h1 {
+    @apply text-4xl md:text-5xl font-bold tracking-tight;
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  .text-h2 {
+    @apply text-3xl md:text-4xl font-bold tracking-tight;
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  .text-h3 {
+    @apply text-2xl md:text-3xl font-semibold tracking-tight;
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  .text-label {
+    @apply text-sm font-semibold tracking-widest uppercase;
+    font-family: "Space Grotesk", sans-serif;
+  }
+
+  .text-body {
+    @apply text-base leading-relaxed;
+    font-family: "DM Sans", system-ui, sans-serif;
+  }
+
+  .text-body-lg {
+    @apply text-lg leading-relaxed;
+    font-family: "DM Sans", system-ui, sans-serif;
+  }
+
+  .text-body-sm {
+    @apply text-sm leading-relaxed;
+    font-family: "DM Sans", system-ui, sans-serif;
+  }
+
+  /* Spacing utilities */
+  .section-padding {
+    @apply py-20 md:py-24 lg:py-32;
+  }
+
+  .section-padding-xl {
+    @apply py-32 md:py-40 lg:py-48;
+  }
+
+  .section-padding-sm {
+    @apply py-12 md:py-16;
+  }
+}
+
+/* =============================================
+   SCROLL ANIMATION UTILITIES
+   ============================================= */
+
+/* Initial hidden state for scroll-triggered elements */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+}
+
+.animate-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delay helpers via CSS custom property */
+.stagger-item {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+  transition-delay: var(--stagger-delay, 0ms);
+}
+
+.stagger-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =============================================
+   PAGE TRANSITION
+   ============================================= */
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition-enter {
+  animation: page-fade-in 0.3s ease-out forwards;
+}
+
+/* =============================================
+   TYPEWRITER CURSOR
+   ============================================= */
+
+@keyframes blink-cursor {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background-color: currentColor;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  animation: blink-cursor 1s step-end infinite;
+}
+
+.typewriter-cursor.hidden {
+  opacity: 0;
+  animation: none;
+}
+
+/* =============================================
+   BUTTON HOVER EFFECTS
+   ============================================= */
+
+.btn-hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-hover-lift:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 24px -4px oklch(0.52 0.19 230 / 0.35);
+}
+
+/* =============================================
+   NAV LINK UNDERLINE SWEEP
+   ============================================= */
+
+.nav-link-animated {
+  position: relative;
+}
+
+.nav-link-animated::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: oklch(0.65 0.2 230);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.25s ease-out;
+}
+
+.nav-link-animated:hover::after,
+.nav-link-animated.active::after {
+  transform: scaleX(1);
+}
+
+/* =============================================
+   SERVICE CARD LIFT
+   ============================================= */
+
+.card-hover-lift {
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s
+    cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px -12px rgba(0, 120, 255, 0.25);
+}
+
+.card-hover-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -8px oklch(0.2 0.015 240 / 0.18);
+}
+
+/* =============================================
+   TECH PATTERN SVG OVERLAY (circuit / dot-grid)
+   ============================================= */
+
+.tech-pattern-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    ), linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 40px 40px, 80px 80px, 80px 80px;
+  mix-blend-mode: screen;
+}
+
+/* =============================================
+   VIGNETTE + PAGE COLOR ACCENT OVERLAYS
+   ============================================= */
+
+.hero-vignette {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 30%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+}
+
+.hero-accent-home {
+  background: rgba(14, 165, 233, 0.15);
+}
+.hero-accent-services {
+  background: rgba(99, 102, 241, 0.12);
+}
+.hero-accent-industries {
+  background: rgba(16, 185, 129, 0.1);
+}
+.hero-accent-locations {
+  background: rgba(245, 158, 11, 0.1);
+}
+.hero-accent-clients {
+  background: rgba(168, 85, 247, 0.1);
+}
+.hero-accent-contact {
+  background: rgba(6, 182, 212, 0.1);
+}
+.hero-accent-enterprise {
+  background: rgba(249, 115, 22, 0.12);
+}
+.hero-accent-product {
+  background: rgba(59, 130, 246, 0.12);
+}
+.hero-accent-staff {
+  background: rgba(34, 197, 94, 0.12);
+}
+
+/* =============================================
+   GLASS-MORPHISM SERVICE CARD HOVER
+   ============================================= */
+
+.service-card-glass {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.service-card-glass:hover {
+  box-shadow: 0 0 28px 4px rgba(14, 165, 233, 0.25), 0 20px 40px -8px
+    rgba(0, 0, 0, 0.3);
+}
+
+.service-card-glass .glass-img-overlay {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(4px);
+  background: rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.service-card-glass:hover .glass-img-overlay {
+  opacity: 1;
+}
+
+/* =============================================
+   INDUSTRY COLOR TINT OVERLAYS
+   ============================================= */
+
+.industry-tint-technology {
+  position: absolute;
+  inset: 0;
+  background: rgba(59, 130, 246, 0.2);
+  pointer-events: none;
+}
+.industry-tint-retail {
+  position: absolute;
+  inset: 0;
+  background: rgba(249, 115, 22, 0.2);
+  pointer-events: none;
+}
+.industry-tint-automotive {
+  position: absolute;
+  inset: 0;
+  background: rgba(100, 116, 139, 0.2);
+  pointer-events: none;
+}
+.industry-tint-healthcare {
+  position: absolute;
+  inset: 0;
+  background: rgba(244, 63, 94, 0.2);
+  pointer-events: none;
+}
+.industry-tint-telecom {
+  position: absolute;
+  inset: 0;
+  background: rgba(139, 92, 246, 0.2);
+  pointer-events: none;
+}
+
+/* =============================================
+   MAP-PIN PULSE ANIMATION
+   ============================================= */
+
+@keyframes pin-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.5);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(14, 165, 233, 0);
+    transform: scale(1.08);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0);
+    transform: scale(1);
+  }
+}
+
+.pin-pulse {
+  animation: pin-pulse 2.4s ease-in-out infinite;
+}
+
+/* =============================================
+   GLOWING BORDER ANIMATION (GCC / MSP capability cards)
+   ============================================= */
+
+@keyframes border-glow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.0), 0 4px 14px rgba(0, 0, 0, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 18px 3px rgba(14, 165, 233, 0.4), 0 4px 14px
+      rgba(0, 0, 0, 0.12);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.0), 0 4px 14px rgba(0, 0, 0, 0.12);
+  }
+}
+
+.capability-glow:hover {
+  animation: border-glow 1.8s ease-in-out infinite;
+  border-color: rgba(14, 165, 233, 0.55) !important;
+}
+
+/* =============================================
+   FOOTER TECH-PATTERN MOVING ANIMATION
+   ============================================= */
+
+@keyframes tech-drift {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-20px, -12px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.footer-tech-pattern {
+  pointer-events: none;
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  background-image: radial-gradient(
+      circle,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px
+    ), linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
+  background-size: 36px 36px, 72px 72px, 72px 72px;
+  animation: tech-drift 30s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
+/* =============================================
+   TESTIMONIALS BG SLOW ZOOM
+   ============================================= */
+
+@keyframes slow-zoom {
+  0% {
+    transform: scale(1.0);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+.testimonials-bg-zoom {
+  animation: slow-zoom 20s ease-in-out infinite alternate;
+  transform-origin: center center;
+}
+
+/* =============================================
+   CLIENT LOGOS MARQUEE
+   ============================================= */
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.logos-marquee-track {
+  display: flex;
+  animation: marquee-scroll 20s linear infinite;
+  width: max-content;
+}
+
+.logos-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* =============================================
+   CTA MOVING GRADIENT
+   ============================================= */
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.cta-gradient-animated {
+  background: linear-gradient(
+    -45deg,
+    #0a1628,
+    #0c2450,
+    #0ea5e9,
+    #0a1628,
+    #6366f1,
+    #0a1628
+  );
+  background-size: 400% 400%;
+  animation: gradient-shift 12s ease infinite;
+}
+
+/* =============================================
+   HEADER ANIMATED GRADIENT (replaces static image)
+   ============================================= */
+
+@keyframes header-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.header-animated-bg {
+  background: linear-gradient(
+    -60deg,
+    #050f1e,
+    #0a1628,
+    #0c2450,
+    #0a1c3a,
+    #091526,
+    #0e2155
+  );
+  background-size: 400% 400%;
+  animation: header-shimmer 18s ease infinite;
+}
+
+/* =============================================
+   BLUR-UP IMAGE PLACEHOLDER
+   ============================================= */
+
+.img-blur-up {
+  transition: opacity 0.5s ease;
+}
+
+.img-blur-up.loading {
+  opacity: 0;
+}
+
+.img-blur-up.loaded {
+  opacity: 1;
+}
+
+.trust-card {
+  @apply bg-card border-l-4 border-accent shadow-soft rounded-lg p-6 transition-all duration-300 hover:shadow-md hover:scale-105;
+}
+
+.btn-primary-gradient {
+  background: linear-gradient(
+    135deg,
+    oklch(var(--primary)) 0%,
+    oklch(0.55 0.18 200) 100%
+  );
+  @apply text-white px-6 py-3 font-semibold rounded-lg hover:opacity-90 transition-opacity;
+}
+
+.btn-secondary-outline {
+  @apply border-2 border-accent text-accent px-6 py-3 font-semibold rounded-lg hover:bg-accent/10 transition-colors;
+}
+
+.btn-tertiary-text {
+  @apply text-accent font-semibold hover:underline transition-colors;
+}
+
+.badge-tech {
+  @apply inline-block text-foreground px-3 py-1 rounded-full text-sm font-medium border border-border;
+  background-color: color-mix(in oklch, currentColor 10%, transparent);
+}
+
+.hero-overlay-dark {
+  @apply absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/40 z-10 pointer-events-none;
+}
+
+.cta-animated-bg {
+  background: linear-gradient(135deg, #0a1628 0%, #0f2850 50%, #0a1628 100%);
+  animation: cta-bg-shift 8s ease-in-out infinite;
+}
+
+@keyframes cta-bg-shift {
+  0% {
+    background: linear-gradient(135deg, #0a1628 0%, #0f2850 50%, #0a1628 100%);
+  }
+  33% {
+    background: linear-gradient(135deg, #0d1f42 0%, #1a6dff 50%, #0a1628 100%);
+  }
+  66% {
+    background: linear-gradient(135deg, #0a1628 0%, #0d3b7a 50%, #0d1f42 100%);
+  }
+  100% {
+    background: linear-gradient(135deg, #0a1628 0%, #0f2850 50%, #0a1628 100%);
+  }
+}
+
+.cta-globe-pulse {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  background: rgba(0, 191, 255, 0.25);
+  animation: globe-pulse-ring 2s ease-out infinite;
+  display: block;
+  pointer-events: none;
+}
+
+@keyframes globe-pulse-ring {
+  0% {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.8;
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1.9);
+    opacity: 0.15;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+  }
+}
+
+.tech-pattern-overlay {
+  background-image: linear-gradient(
+      rgba(0, 191, 255, 0.05) 1px,
+      transparent 1px
+    ), linear-gradient(90deg, rgba(0, 191, 255, 0.05) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
