@@ -89,10 +89,275 @@ export class ExternalBlob {
         return this;
     }
 }
-export interface backendInterface {
+export type ServiceId = string;
+export type Timestamp = bigint;
+export interface Metric {
+    title: string;
+    value: string;
+    unit?: string;
 }
+export interface ContentItem {
+    title: string;
+    body: string;
+    icon?: string;
+}
+export interface Service {
+    id: ServiceId;
+    keyCapabilities: Array<ContentItem>;
+    metrics: Array<Metric>;
+    tagline: string;
+    name: string;
+    createdAt: Timestamp;
+    description: string;
+    category: ServiceCategory;
+}
+export interface Practice {
+    id: ServiceId;
+    useCases: Array<ContentItem>;
+    capabilities: Array<ContentItem>;
+    tagline: string;
+    name: string;
+    createdAt: Timestamp;
+    overview: string;
+    technologies: Array<string>;
+    benefits: Array<Metric>;
+}
+export enum ServiceCategory {
+    strategic = "strategic",
+    primary = "primary",
+    technology = "technology",
+    practice = "practice"
+}
+export interface backendInterface {
+    getPractice(id: ServiceId): Promise<Practice | null>;
+    getService(id: ServiceId): Promise<Service | null>;
+    listPractices(): Promise<Array<Practice>>;
+    listServices(category: ServiceCategory | null): Promise<Array<Service>>;
+}
+import type { ContentItem as _ContentItem, Metric as _Metric, Practice as _Practice, Service as _Service, ServiceCategory as _ServiceCategory, ServiceId as _ServiceId, Timestamp as _Timestamp } from "./declarations/backend.did.d.ts";
 export class Backend implements backendInterface {
     constructor(private actor: ActorSubclass<_SERVICE>, private _uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, private _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, private processError?: (error: unknown) => never){}
+    async getPractice(arg0: ServiceId): Promise<Practice | null> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getPractice(arg0);
+                return from_candid_opt_n1(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getPractice(arg0);
+            return from_candid_opt_n1(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async getService(arg0: ServiceId): Promise<Service | null> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getService(arg0);
+                return from_candid_opt_n11(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getService(arg0);
+            return from_candid_opt_n11(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async listPractices(): Promise<Array<Practice>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.listPractices();
+                return from_candid_vec_n16(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.listPractices();
+            return from_candid_vec_n16(this._uploadFile, this._downloadFile, result);
+        }
+    }
+    async listServices(arg0: ServiceCategory | null): Promise<Array<Service>> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.listServices(to_candid_opt_n17(this._uploadFile, this._downloadFile, arg0));
+                return from_candid_vec_n20(this._uploadFile, this._downloadFile, result);
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.listServices(to_candid_opt_n17(this._uploadFile, this._downloadFile, arg0));
+            return from_candid_vec_n20(this._uploadFile, this._downloadFile, result);
+        }
+    }
+}
+function from_candid_ContentItem_n5(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ContentItem): ContentItem {
+    return from_candid_record_n6(_uploadFile, _downloadFile, value);
+}
+function from_candid_Metric_n9(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Metric): Metric {
+    return from_candid_record_n10(_uploadFile, _downloadFile, value);
+}
+function from_candid_Practice_n2(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Practice): Practice {
+    return from_candid_record_n3(_uploadFile, _downloadFile, value);
+}
+function from_candid_ServiceCategory_n14(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _ServiceCategory): ServiceCategory {
+    return from_candid_variant_n15(_uploadFile, _downloadFile, value);
+}
+function from_candid_Service_n12(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: _Service): Service {
+    return from_candid_record_n13(_uploadFile, _downloadFile, value);
+}
+function from_candid_opt_n1(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_Practice]): Practice | null {
+    return value.length === 0 ? null : from_candid_Practice_n2(_uploadFile, _downloadFile, value[0]);
+}
+function from_candid_opt_n11(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [_Service]): Service | null {
+    return value.length === 0 ? null : from_candid_Service_n12(_uploadFile, _downloadFile, value[0]);
+}
+function from_candid_opt_n7(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: [] | [string]): string | null {
+    return value.length === 0 ? null : value[0];
+}
+function from_candid_record_n10(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    title: string;
+    value: string;
+    unit: [] | [string];
+}): {
+    title: string;
+    value: string;
+    unit?: string;
+} {
+    return {
+        title: value.title,
+        value: value.value,
+        unit: record_opt_to_undefined(from_candid_opt_n7(_uploadFile, _downloadFile, value.unit))
+    };
+}
+function from_candid_record_n13(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    id: _ServiceId;
+    keyCapabilities: Array<_ContentItem>;
+    metrics: Array<_Metric>;
+    tagline: string;
+    name: string;
+    createdAt: _Timestamp;
+    description: string;
+    category: _ServiceCategory;
+}): {
+    id: ServiceId;
+    keyCapabilities: Array<ContentItem>;
+    metrics: Array<Metric>;
+    tagline: string;
+    name: string;
+    createdAt: Timestamp;
+    description: string;
+    category: ServiceCategory;
+} {
+    return {
+        id: value.id,
+        keyCapabilities: from_candid_vec_n4(_uploadFile, _downloadFile, value.keyCapabilities),
+        metrics: from_candid_vec_n8(_uploadFile, _downloadFile, value.metrics),
+        tagline: value.tagline,
+        name: value.name,
+        createdAt: value.createdAt,
+        description: value.description,
+        category: from_candid_ServiceCategory_n14(_uploadFile, _downloadFile, value.category)
+    };
+}
+function from_candid_record_n3(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    id: _ServiceId;
+    useCases: Array<_ContentItem>;
+    capabilities: Array<_ContentItem>;
+    tagline: string;
+    name: string;
+    createdAt: _Timestamp;
+    overview: string;
+    technologies: Array<string>;
+    benefits: Array<_Metric>;
+}): {
+    id: ServiceId;
+    useCases: Array<ContentItem>;
+    capabilities: Array<ContentItem>;
+    tagline: string;
+    name: string;
+    createdAt: Timestamp;
+    overview: string;
+    technologies: Array<string>;
+    benefits: Array<Metric>;
+} {
+    return {
+        id: value.id,
+        useCases: from_candid_vec_n4(_uploadFile, _downloadFile, value.useCases),
+        capabilities: from_candid_vec_n4(_uploadFile, _downloadFile, value.capabilities),
+        tagline: value.tagline,
+        name: value.name,
+        createdAt: value.createdAt,
+        overview: value.overview,
+        technologies: value.technologies,
+        benefits: from_candid_vec_n8(_uploadFile, _downloadFile, value.benefits)
+    };
+}
+function from_candid_record_n6(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    title: string;
+    body: string;
+    icon: [] | [string];
+}): {
+    title: string;
+    body: string;
+    icon?: string;
+} {
+    return {
+        title: value.title,
+        body: value.body,
+        icon: record_opt_to_undefined(from_candid_opt_n7(_uploadFile, _downloadFile, value.icon))
+    };
+}
+function from_candid_variant_n15(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: {
+    strategic: null;
+} | {
+    primary: null;
+} | {
+    technology: null;
+} | {
+    practice: null;
+}): ServiceCategory {
+    return "strategic" in value ? ServiceCategory.strategic : "primary" in value ? ServiceCategory.primary : "technology" in value ? ServiceCategory.technology : "practice" in value ? ServiceCategory.practice : value;
+}
+function from_candid_vec_n16(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_Practice>): Array<Practice> {
+    return value.map((x)=>from_candid_Practice_n2(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n20(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_Service>): Array<Service> {
+    return value.map((x)=>from_candid_Service_n12(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n4(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_ContentItem>): Array<ContentItem> {
+    return value.map((x)=>from_candid_ContentItem_n5(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n8(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: Array<_Metric>): Array<Metric> {
+    return value.map((x)=>from_candid_Metric_n9(_uploadFile, _downloadFile, x));
+}
+function to_candid_ServiceCategory_n18(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ServiceCategory): _ServiceCategory {
+    return to_candid_variant_n19(_uploadFile, _downloadFile, value);
+}
+function to_candid_opt_n17(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ServiceCategory | null): [] | [_ServiceCategory] {
+    return value === null ? candid_none() : candid_some(to_candid_ServiceCategory_n18(_uploadFile, _downloadFile, value));
+}
+function to_candid_variant_n19(_uploadFile: (file: ExternalBlob) => Promise<Uint8Array>, _downloadFile: (file: Uint8Array) => Promise<ExternalBlob>, value: ServiceCategory): {
+    strategic: null;
+} | {
+    primary: null;
+} | {
+    technology: null;
+} | {
+    practice: null;
+} {
+    return value == ServiceCategory.strategic ? {
+        strategic: null
+    } : value == ServiceCategory.primary ? {
+        primary: null
+    } : value == ServiceCategory.technology ? {
+        technology: null
+    } : value == ServiceCategory.practice ? {
+        practice: null
+    } : value;
 }
 export interface CreateActorOptions {
     agent?: Agent;

@@ -60,7 +60,7 @@ export default function SiteFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-white/10">
       {/* ── Ready to Transform CTA Banner ── */}
-      <div className="relative z-10 border-b border-blue-500/20 bg-gradient-to-r from-[#0a1628] via-[#0f2244] to-[#0a1628]">
+      <div className="relative z-10 bg-gradient-to-r from-[#0a1628] via-[#0f2244] to-[#0a1628]">
         <div className="container py-12 flex flex-col items-center gap-6 text-center md:flex-row md:text-left md:justify-between">
           <div>
             <h2 className="text-2xl font-bold text-white md:text-3xl">

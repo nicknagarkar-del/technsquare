@@ -10,7 +10,49 @@ import type { ActorMethod } from '@icp-sdk/core/agent';
 import type { IDL } from '@icp-sdk/core/candid';
 import type { Principal } from '@icp-sdk/core/principal';
 
-export interface _SERVICE {}
+export interface ContentItem {
+  'title' : string,
+  'body' : string,
+  'icon' : [] | [string],
+}
+export interface Metric {
+  'title' : string,
+  'value' : string,
+  'unit' : [] | [string],
+}
+export interface Practice {
+  'id' : ServiceId,
+  'useCases' : Array<ContentItem>,
+  'capabilities' : Array<ContentItem>,
+  'tagline' : string,
+  'name' : string,
+  'createdAt' : Timestamp,
+  'overview' : string,
+  'technologies' : Array<string>,
+  'benefits' : Array<Metric>,
+}
+export interface Service {
+  'id' : ServiceId,
+  'keyCapabilities' : Array<ContentItem>,
+  'metrics' : Array<Metric>,
+  'tagline' : string,
+  'name' : string,
+  'createdAt' : Timestamp,
+  'description' : string,
+  'category' : ServiceCategory,
+}
+export type ServiceCategory = { 'strategic' : null } |
+  { 'primary' : null } |
+  { 'technology' : null } |
+  { 'practice' : null };
+export type ServiceId = string;
+export type Timestamp = bigint;
+export interface _SERVICE {
+  'getPractice' : ActorMethod<[ServiceId], [] | [Practice]>,
+  'getService' : ActorMethod<[ServiceId], [] | [Service]>,
+  'listPractices' : ActorMethod<[], Array<Practice>>,
+  'listServices' : ActorMethod<[[] | [ServiceCategory]], Array<Service>>,
+}
 export declare const idlService: IDL.ServiceClass;
 export declare const idlInitArgs: IDL.Type[];
 export declare const idlFactory: IDL.InterfaceFactory;

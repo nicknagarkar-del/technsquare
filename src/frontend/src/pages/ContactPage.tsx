@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import type React from "react";
 import { type FormEvent, useState } from "react";
+import FlashOverlay from "../components/FlashOverlay";
 import PageHero from "../components/PageHero";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 
@@ -102,6 +103,7 @@ export default function ContactPage() {
 
   const formSection = useScrollAnimation({ threshold: 0.1 });
   const processSection = useScrollAnimation({ threshold: 0.1 });
+  const [_showFlash, _setShowFlash] = useState(true);
 
   const handleBlur = (field: keyof typeof formData) => {
     setTouched((t) => ({ ...t, [field]: true }));
@@ -131,7 +133,8 @@ export default function ContactPage() {
   };
 
   return (
-    <div>
+    <div className="relative">
+      <FlashOverlay />
       <PageHero
         imageSrc="/assets/generated/hero-contact.dim_1920x800.png"
         title="Let's talk about your next project"
@@ -142,13 +145,13 @@ export default function ContactPage() {
       />
 
       {/* Regional Office Cards */}
-      <section className="py-16 bg-muted/20">
+      <section className="py-16 bg-[#0a1628]">
         <div className="container">
           <div className="mb-10 text-center">
             <h2 className="mb-3 text-2xl font-bold tracking-tight md:text-3xl">
               Our Regional Offices
             </h2>
-            <p className="text-muted-foreground">
+            <p className="text-slate-200">
               Reach the right team — wherever your business operates.
             </p>
           </div>
@@ -157,7 +160,7 @@ export default function ContactPage() {
               <div
                 key={office.region}
                 data-ocid={`contact.office_card.${i + 1}`}
-                className="trust-card rounded-lg p-6 space-y-4"
+                className="rounded-2xl backdrop-blur-sm bg-white/5 border border-white/5 p-6 space-y-4 transition-all duration-300 hover:shadow-[0_0_20px_rgba(59,130,246,0.35)] hover:border-white/10"
               >
                 <div className="flex items-center gap-3">
                   <span className="text-2xl">{office.flag}</span>
@@ -173,7 +176,7 @@ export default function ContactPage() {
                     <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                     <a
                       href={`tel:${office.phone.replace(/\s/g, "")}`}
-                      className="text-muted-foreground transition-colors hover:text-primary"
+                      className="text-slate-200 transition-colors hover:text-primary"
                     >
                       {office.phone}
                     </a>
@@ -182,14 +185,14 @@ export default function ContactPage() {
                     <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                     <a
                       href={`mailto:${office.email}`}
-                      className="text-muted-foreground transition-colors hover:text-primary break-all"
+                      className="text-slate-200 transition-colors hover:text-primary break-all"
                     >
                       {office.email}
                     </a>
                   </div>
                   <div className="flex items-start gap-3">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                    <p className="text-muted-foreground">{office.address}</p>
+                    <p className="text-slate-200">{office.address}</p>
                   </div>
                 </div>
               </div>
@@ -201,7 +204,7 @@ export default function ContactPage() {
       {/* Form */}
       <section
         ref={formSection.ref as React.RefObject<HTMLElement>}
-        className="py-20"
+        className="py-20 bg-[#0a1628]"
       >
         <div className="container">
           <div
@@ -214,7 +217,7 @@ export default function ContactPage() {
               <h2 className="mb-5 text-3xl font-bold tracking-tight md:text-4xl">
                 Send Us a Message
               </h2>
-              <p className="mb-6 text-lg text-muted-foreground">
+              <p className="mb-6 text-lg text-slate-200">
                 Tell us about your project and we'll put together a tailored
                 team and technology stack to match your ambitions.
               </p>
@@ -226,7 +229,7 @@ export default function ContactPage() {
                 ].map((point) => (
                   <li key={point} className="flex items-center gap-3 text-sm">
                     <CheckCircle2 className="h-5 w-5 shrink-0 text-sky-400" />
-                    <span className="text-foreground/80">{point}</span>
+                    <span className="text-slate-200">{point}</span>
                   </li>
                 ))}
               </ul>
@@ -234,7 +237,7 @@ export default function ContactPage() {
 
             {/* Right: form */}
             <div
-              className="rounded-lg border border-border bg-card p-8"
+              className="rounded-2xl backdrop-blur-sm bg-white/5 border border-white/5 p-8 shadow-[0_0_30px_rgba(59,130,246,0.15)]"
               style={{ transitionDelay: "0.15s" }}
             >
               {formSubmitted ? (
@@ -245,8 +248,10 @@ export default function ContactPage() {
                   <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
                     <CheckCircle2 className="h-8 w-8 text-primary" />
                   </div>
-                  <h3 className="mb-2 text-xl font-semibold">Thank You!</h3>
-                  <p className="text-muted-foreground">
+                  <h3 className="mb-2 text-xl font-semibold text-white">
+                    Thank You!
+                  </h3>
+                  <p className="text-slate-200">
                     Your enquiry has been received. An advisor will contact you
                     within 4 business hours.
                   </p>
@@ -278,9 +283,9 @@ export default function ContactPage() {
                       onBlur={() => handleBlur("name")}
                       aria-invalid={!!touched.name && !!errors.name}
                       aria-describedby={errors.name ? "name-error" : undefined}
-                      className={
+                      className={`bg-slate-800 border-blue-400/30 text-white placeholder-slate-400 focus:border-blue-400/70 focus:ring-blue-400/30 ${
                         touched.name && errors.name ? "border-destructive" : ""
-                      }
+                      }`}
                     />
                     {touched.name && errors.name && (
                       <p
@@ -315,11 +320,11 @@ export default function ContactPage() {
                       aria-describedby={
                         errors.email ? "email-error" : undefined
                       }
-                      className={
+                      className={`bg-slate-800 border-blue-400/30 text-white placeholder-slate-400 focus:border-blue-400/70 focus:ring-blue-400/30 ${
                         touched.email && errors.email
                           ? "border-destructive"
                           : ""
-                      }
+                      }`}
                     />
                     {touched.email && errors.email && (
                       <p
@@ -354,11 +359,11 @@ export default function ContactPage() {
                       aria-describedby={
                         errors.company ? "company-error" : undefined
                       }
-                      className={
+                      className={`bg-slate-800 border-blue-400/30 text-white placeholder-slate-400 focus:border-blue-400/70 focus:ring-blue-400/30 ${
                         touched.company && errors.company
                           ? "border-destructive"
                           : ""
-                      }
+                      }`}
                     />
                     {touched.company && errors.company && (
                       <p
@@ -393,11 +398,11 @@ export default function ContactPage() {
                       aria-describedby={
                         errors.message ? "message-error" : undefined
                       }
-                      className={
+                      className={`bg-slate-800 border-blue-400/30 text-white placeholder-slate-400 focus:border-blue-400/70 focus:ring-blue-400/30 ${
                         touched.message && errors.message
                           ? "border-destructive"
                           : ""
-                      }
+                      }`}
                     />
                     {touched.message && errors.message && (
                       <p
@@ -429,7 +434,7 @@ export default function ContactPage() {
       {/* What to Expect */}
       <section
         ref={processSection.ref as React.RefObject<HTMLElement>}
-        className="bg-muted/30 py-20"
+        className="bg-[#0a1628] py-20"
         data-ocid="contact.process_section"
       >
         <div className="container">
@@ -441,7 +446,7 @@ export default function ContactPage() {
             <h2 className="mb-3 text-2xl font-bold tracking-tight md:text-3xl">
               What to Expect
             </h2>
-            <p className="text-muted-foreground">
+            <p className="text-slate-200">
               A structured, transparent process from first contact to proposal.
             </p>
           </div>
@@ -455,7 +460,7 @@ export default function ContactPage() {
             {processSteps.map((step, i) => (
               <div
                 key={step.step}
-                className="relative flex flex-col items-start gap-4 rounded-lg border border-border bg-card p-7"
+                className="relative flex flex-col items-start gap-4 rounded-2xl backdrop-blur-sm bg-white/5 border border-white/5 p-7 transition-all duration-300 hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] hover:border-white/10"
                 style={{ transitionDelay: `${i * 100}ms` }}
               >
                 {/* Step connector line */}
@@ -464,17 +469,19 @@ export default function ContactPage() {
                     <ArrowRight className="h-5 w-5" />
                   </span>
                 )}
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-sky-500/10">
-                  <step.icon className="h-6 w-6 text-sky-400" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-500/20 ring-2 ring-blue-400/30 shadow-[0_0_14px_rgba(59,130,246,0.4)]">
+                  <span className="text-base font-black text-[#3B82F6]">
+                    {step.step}
+                  </span>
                 </div>
                 <div>
                   <p className="mb-1 text-xs font-bold uppercase tracking-widest text-sky-400">
                     Step {step.step}
                   </p>
-                  <h3 className="mb-2 text-lg font-bold">{step.title}</h3>
-                  <p className="text-sm text-muted-foreground">
-                    {step.description}
-                  </p>
+                  <h3 className="mb-2 text-lg font-bold text-white">
+                    {step.title}
+                  </h3>
+                  <p className="text-sm text-slate-200">{step.description}</p>
                 </div>
               </div>
             ))}

@@ -1,2 +1,50 @@
+type Timestamp = int;
+type ServiceId = text;
+type ServiceCategory = 
+ variant {
+   practice;
+   primary;
+   strategic;
+   technology;
+ };
+type Service = 
+ record {
+   category: ServiceCategory;
+   createdAt: Timestamp;
+   description: text;
+   id: ServiceId;
+   keyCapabilities: vec ContentItem;
+   metrics: vec Metric;
+   name: text;
+   tagline: text;
+ };
+type Practice = 
+ record {
+   benefits: vec Metric;
+   capabilities: vec ContentItem;
+   createdAt: Timestamp;
+   id: ServiceId;
+   name: text;
+   overview: text;
+   tagline: text;
+   technologies: vec text;
+   useCases: vec ContentItem;
+ };
+type Metric = 
+ record {
+   title: text;
+   unit: opt text;
+   value: text;
+ };
+type ContentItem = 
+ record {
+   body: text;
+   icon: opt text;
+   title: text;
+ };
 service : {
+  getPractice: (id: ServiceId) -> (opt Practice) query;
+  getService: (id: ServiceId) -> (opt Service) query;
+  listPractices: () -> (vec Practice) query;
+  listServices: (category: opt ServiceCategory) -> (vec Service) query;
 }

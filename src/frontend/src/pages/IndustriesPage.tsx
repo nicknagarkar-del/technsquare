@@ -12,7 +12,9 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { motion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import IndustryScene3D from "../components/3d/IndustryScene3D";
+import FlashOverlay from "../components/FlashOverlay";
 import PageHero from "../components/PageHero";
 import { useCountUp } from "../hooks/useCountUp";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
@@ -247,11 +249,40 @@ function IndustryCard({
   const overlayGradient =
     industryOverlays[industry.scene3d] ?? "from-blue-950/60 to-transparent";
   const imgSrc = industryImages[industry.scene3d];
+
+  // Scroll-activated scale-in at 80% visibility
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [scaleIn, setScaleIn] = useState(false);
+  useEffect(() => {
+    const el = cardRef.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setScaleIn(true);
+          obs.disconnect();
+        }
+      },
+      { threshold: 0.8 },
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
     <div
+      ref={cardRef}
       data-ocid={`industry.item.${index + 1}`}
-      className={`${getItemClass(index)} group overflow-hidden rounded-xl border border-border bg-card card-hover-lift flex flex-col`}
-      style={getItemStyle(index)}
+      className={`${getItemClass(index)} group overflow-hidden rounded-xl card-hover-lift flex flex-col transition-[opacity,transform] duration-[1500ms] ease-out`}
+      style={{
+        ...getItemStyle(index),
+        background: "rgba(255,255,255,0.04)",
+        border: "1px solid rgba(59,130,246,0.25)",
+        backdropFilter: "blur(12px)",
+        boxShadow: "0 0 24px rgba(59,130,246,0.12)",
+        opacity: scaleIn ? 1 : 0,
+        transform: scaleIn ? "scale(1)" : "scale(0.85)",
+      }}
     >
       {/* Visual area — 3D scene over static image backdrop */}
       <div
@@ -391,17 +422,27 @@ export default function IndustriesPage() {
   const statsSection = useScrollAnimation({ threshold: 0.2 });
 
   return (
-    <div>
+    <div className="relative">
+      <FlashOverlay />
       <PageHero
         imageSrc="/assets/generated/hero-industries.dim_1920x800.png"
         title="Industry Expertise That Drives Real Business Outcomes"
         subtitle="Technsquare partners with enterprise leaders across five verticals to deliver industry-specific technology solutions — built on deep domain knowledge, proven delivery models, and certified expertise."
         overlayColor="from-[#0a1628]/90 via-blue-900/70 to-blue-800/40"
         accentClass="hero-accent-industries"
+        scene3DType="industries"
       />
 
-      {/* ── Across Industries Stats Row ── */}
-      <section className="bg-[#0a1628] border-b border-blue-900/60 py-10">
+      {/* ── Across Industries Stats Row — glassmorphism neon strip ── */}
+      <section
+        className="relative z-10 border-b py-10"
+        style={{
+          background: "rgba(10,22,40,0.75)",
+          borderColor: "rgba(59,130,246,0.3)",
+          backdropFilter: "blur(12px)",
+        }}
+        data-ocid="industries.stats_strip"
+      >
         <div className="container">
           <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
             {[
@@ -420,7 +461,13 @@ export default function IndustriesPage() {
                     .replace(/[^a-z0-9_]/g, "")}` as string
                 }
               >
-                <div className="text-3xl font-bold text-primary md:text-4xl">
+                <div
+                  className="text-3xl font-bold md:text-4xl"
+                  style={{
+                    color: "#00d4ff",
+                    textShadow: "0 0 16px rgba(0,212,255,0.6)",
+                  }}
+                >
                   {stat.value}
                 </div>
                 <div className="mt-1 text-sm font-medium text-white/80">
@@ -435,7 +482,7 @@ export default function IndustriesPage() {
       {/* Intro */}
       <section
         ref={introSection.ref as React.RefObject<HTMLElement>}
-        className="py-16 scroll-mt-20"
+        className="relative z-10 py-16 scroll-mt-20"
       >
         <div className="container">
           <div
@@ -482,8 +529,16 @@ export default function IndustriesPage() {
         </div>
       </section>
 
-      {/* Why Technsquare Callout */}
-      <section className="bg-muted/30 py-14 border-y border-border">
+      {/* Why Technsquare Callout — glassmorphism */}
+      <section
+        className="relative z-10 py-14"
+        style={{
+          background: "rgba(10,22,40,0.6)",
+          borderTop: "1px solid rgba(59,130,246,0.2)",
+          borderBottom: "1px solid rgba(59,130,246,0.2)",
+          backdropFilter: "blur(8px)",
+        }}
+      >
         <div className="container">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -525,7 +580,13 @@ export default function IndustriesPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.12 }}
-                className="rounded-xl border border-border bg-card p-6 text-center card-hover-lift"
+                className="rounded-xl p-6 text-center card-hover-lift"
+                style={{
+                  background: "rgba(255,255,255,0.04)",
+                  border: "1px solid rgba(59,130,246,0.25)",
+                  backdropFilter: "blur(12px)",
+                  boxShadow: "0 0 20px rgba(59,130,246,0.1)",
+                }}
               >
                 <div className="mb-3 text-4xl">{item.icon}</div>
                 <h3 className="mb-2 font-semibold text-foreground">
@@ -541,7 +602,7 @@ export default function IndustriesPage() {
       {/* Industry Stats */}
       <section
         ref={statsSection.ref as React.RefObject<HTMLElement>}
-        className="py-16"
+        className="relative z-10 py-16"
       >
         <div className="container">
           <div className="grid gap-8 md:grid-cols-3">

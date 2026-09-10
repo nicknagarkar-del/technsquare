@@ -301,7 +301,6 @@ export default function EnterpriseAppDevelopmentPage() {
 
       {/* ── Request a Demo CTA ── */}
       <section className="py-20 relative overflow-hidden cta-animated-bg">
-        <div className="tech-pattern-overlay absolute inset-0 opacity-20" />
         <div className="container relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 24 }}

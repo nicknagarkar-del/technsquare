@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -53,6 +55,11 @@
     --chart-3: 0.6 0.16 160;
     --chart-4: 0.7 0.15 85;
     --chart-5: 0.55 0.17 330;
+
+    --bg-deep-space: 0.05 0.01 240;
+    --electric-arc: 0.65 0.25 210;
+    --glass-border: 0.85 0.15 210;
+    --neural-gold: 0.75 0.18 85;
   }
 
   .dark {
@@ -90,6 +97,11 @@
     --chart-3: 0.65 0.18 160;
     --chart-4: 0.75 0.17 85;
     --chart-5: 0.6 0.19 330;
+
+    --bg-deep-space: 0.03 0.005 240;
+    --electric-arc: 0.68 0.28 200;
+    --glass-border: 0.88 0.2 200;
+    --neural-gold: 0.8 0.2 80;
   }
 
   * {
@@ -102,37 +114,39 @@
   }
 
   h1 {
-    @apply text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-tight;
-    font-family: "Space Grotesk", sans-serif;
+    @apply text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight leading-tight;
+    font-family: "Plus Jakarta Sans", "Space Grotesk", sans-serif;
+    letter-spacing: -0.02em;
   }
 
   h2 {
     @apply text-4xl md:text-5xl font-bold tracking-tight leading-snug;
-    font-family: "Space Grotesk", sans-serif;
+    font-family: "Plus Jakarta Sans", "Space Grotesk", sans-serif;
+    letter-spacing: -0.015em;
   }
 
   h3 {
     @apply text-2xl md:text-3xl font-bold tracking-tight;
-    font-family: "Space Grotesk", sans-serif;
+    font-family: "Plus Jakarta Sans", "Space Grotesk", sans-serif;
   }
 
   h4 {
     @apply text-xl md:text-2xl font-semibold tracking-tight;
-    font-family: "Space Grotesk", sans-serif;
+    font-family: "Plus Jakarta Sans", "Space Grotesk", sans-serif;
   }
 
   h5 {
     @apply text-base md:text-lg font-semibold tracking-wide uppercase;
-    font-family: "Space Grotesk", sans-serif;
+    font-family: "Plus Jakarta Sans", "Space Grotesk", sans-serif;
   }
 
   h6 {
     @apply text-sm font-semibold tracking-widest uppercase;
-    font-family: "Space Grotesk", sans-serif;
+    font-family: "Plus Jakarta Sans", "Space Grotesk", sans-serif;
   }
 
   body {
-    font-family: "DM Sans", system-ui, sans-serif;
+    font-family: "Inter", "DM Sans", system-ui, sans-serif;
   }
 }
 
@@ -143,43 +157,51 @@
 
   /* Typography utilities */
   .text-hero {
-    @apply text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight;
-    font-family: "Space Grotesk", sans-serif;
+    @apply text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight;
+    font-family: "Plus Jakarta Sans", "Space Grotesk", sans-serif;
+    letter-spacing: -0.02em;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6), 0 4px 40px rgba(0, 0, 0, 0.4);
+  }
+
+  .hero-text-shadow {
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5), 0 0 40px rgba(6, 182, 212, 0.3);
   }
 
   .text-h1 {
     @apply text-4xl md:text-5xl font-bold tracking-tight;
-    font-family: "Space Grotesk", sans-serif;
+    font-family: "Plus Jakarta Sans", "Space Grotesk", sans-serif;
+    letter-spacing: -0.015em;
   }
 
   .text-h2 {
     @apply text-3xl md:text-4xl font-bold tracking-tight;
-    font-family: "Space Grotesk", sans-serif;
+    font-family: "Plus Jakarta Sans", "Space Grotesk", sans-serif;
+    letter-spacing: -0.015em;
   }
 
   .text-h3 {
     @apply text-2xl md:text-3xl font-semibold tracking-tight;
-    font-family: "Space Grotesk", sans-serif;
+    font-family: "Plus Jakarta Sans", "Space Grotesk", sans-serif;
   }
 
   .text-label {
     @apply text-sm font-semibold tracking-widest uppercase;
-    font-family: "Space Grotesk", sans-serif;
+    font-family: "Inter", "Space Grotesk", sans-serif;
   }
 
   .text-body {
     @apply text-base leading-relaxed;
-    font-family: "DM Sans", system-ui, sans-serif;
+    font-family: "Inter", "DM Sans", system-ui, sans-serif;
   }
 
   .text-body-lg {
     @apply text-lg leading-relaxed;
-    font-family: "DM Sans", system-ui, sans-serif;
+    font-family: "Inter", "DM Sans", system-ui, sans-serif;
   }
 
   .text-body-sm {
     @apply text-sm leading-relaxed;
-    font-family: "DM Sans", system-ui, sans-serif;
+    font-family: "Inter", "DM Sans", system-ui, sans-serif;
   }
 
   /* Spacing utilities */
@@ -194,6 +216,78 @@
   .section-padding-sm {
     @apply py-12 md:py-16;
   }
+
+  /* Animation utilities */
+  @keyframes fade-in-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in-right {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out both;
+  }
+
+  .animate-fade-in-right {
+    animation: fade-in-right 0.6s ease-out both;
+  }
+  .ai-chip-hero-accent {
+    background: linear-gradient(
+      135deg,
+      rgba(10, 22, 40, 0.9) 0%,
+      rgba(10, 100, 200, 0.2) 50%,
+      rgba(10, 22, 40, 0.9) 100%
+    );
+    position: relative;
+    overflow: hidden;
+  }
+
+  .ai-chip-card-glass {
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(40px);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-left: 3px solid rgba(56, 189, 248, 0.7);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+  }
+
+  .ai-chip-card-glass:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 0 28px 4px rgba(56, 189, 248, 0.35), 0 20px 40px -8px
+      rgba(0, 0, 0, 0.3);
+    border-left-color: rgba(56, 189, 248, 1);
+  }
+
+  .ai-chip-stat-card {
+    background: rgba(255, 255, 255, 0.025);
+    backdrop-filter: blur(30px);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 12px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.4s ease;
+  }
+
+  .ai-chip-stat-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 32px rgba(56, 189, 248, 0.2);
+  }
 }
 
 /* =============================================
@@ -205,11 +299,21 @@
   opacity: 0;
   transform: translateY(32px);
   transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+  /* Fallback: ensure visibility after 2.5s even if JS observer fails */
+  animation: scroll-visibility-fallback 0.1s ease-out 2.5s both;
+}
+
+@keyframes scroll-visibility-fallback {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-on-scroll.is-visible {
   opacity: 1;
   transform: translateY(0);
+  animation: none;
 }
 
 /* Stagger delay helpers via CSS custom property */
@@ -338,14 +442,7 @@
   pointer-events: none;
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(
-      circle,
-      rgba(255, 255, 255, 0.04) 1px,
-      transparent 1px
-    ), linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-  background-size: 40px 40px, 80px 80px, 80px 80px;
-  mix-blend-mode: screen;
+  /* grid lines removed */
 }
 
 /* =============================================
@@ -523,13 +620,7 @@
   inset: -10%;
   width: 120%;
   height: 120%;
-  background-image: radial-gradient(
-      circle,
-      rgba(255, 255, 255, 0.04) 1px,
-      transparent 1px
-    ), linear-gradient(rgba(255, 255, 255, 0.012) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.012) 1px, transparent 1px);
-  background-size: 36px 36px, 72px 72px, 72px 72px;
+  /* grid lines removed */
   animation: tech-drift 30s ease-in-out infinite;
   mix-blend-mode: screen;
 }
@@ -678,7 +769,7 @@
 }
 
 .hero-overlay-dark {
-  @apply absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black/40 z-10 pointer-events-none;
+  @apply absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/10 z-10 pointer-events-none;
 }
 
 .cta-animated-bg {
@@ -731,10 +822,359 @@
 }
 
 .tech-pattern-overlay {
-  background-image: linear-gradient(
-      rgba(0, 191, 255, 0.05) 1px,
-      transparent 1px
-    ), linear-gradient(90deg, rgba(0, 191, 255, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
+  /* blue grid lines removed */
   pointer-events: none;
+}
+
+/* =============================================
+   CIRCUIT ACCENT OVERLAY — animated electric grid
+   ============================================= */
+
+@keyframes circuit-pulse {
+  0% {
+    stroke-opacity: 0.08;
+  }
+  40% {
+    stroke-opacity: 0.22;
+  }
+  60% {
+    stroke-opacity: 0.22;
+  }
+  100% {
+    stroke-opacity: 0.08;
+  }
+}
+
+@keyframes circuit-pulse-offset {
+  0% {
+    stroke-opacity: 0.22;
+  }
+  40% {
+    stroke-opacity: 0.08;
+  }
+  60% {
+    stroke-opacity: 0.08;
+  }
+  100% {
+    stroke-opacity: 0.22;
+  }
+}
+
+@keyframes circuit-glow {
+  0% {
+    r: 3;
+    opacity: 0.15;
+  }
+  50% {
+    r: 5;
+    opacity: 0.45;
+  }
+  100% {
+    r: 3;
+    opacity: 0.15;
+  }
+}
+
+@keyframes circuit-glow-offset {
+  0% {
+    r: 5;
+    opacity: 0.45;
+  }
+  50% {
+    r: 3;
+    opacity: 0.15;
+  }
+  100% {
+    r: 5;
+    opacity: 0.45;
+  }
+}
+
+@keyframes circuit-travel {
+  0% {
+    stroke-dashoffset: 200;
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.35;
+  }
+  90% {
+    opacity: 0.35;
+  }
+  100% {
+    stroke-dashoffset: -200;
+    opacity: 0;
+  }
+}
+
+.circuit-accent-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.circuit-accent-overlay svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+}
+
+@keyframes flash-burst {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.8;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes circuit-radiate {
+  0% {
+    stroke-dashoffset: 60;
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.55;
+  }
+}
+
+@keyframes flash-overlay-exit {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* =============================================
+   LOGO TEXT GLOW — pulsing electric-blue glow on wordmark
+   ============================================= */
+
+@keyframes logo-text-glow {
+  0% {
+    filter: drop-shadow(0 0 0px rgba(56, 189, 248, 0))
+      drop-shadow(0 0 0px rgba(56, 189, 248, 0));
+  }
+  40% {
+    filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.65))
+      drop-shadow(0 0 14px rgba(56, 189, 248, 0.35));
+  }
+  60% {
+    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.75))
+      drop-shadow(0 0 18px rgba(56, 189, 248, 0.4));
+  }
+  100% {
+    filter: drop-shadow(0 0 0px rgba(56, 189, 248, 0))
+      drop-shadow(0 0 0px rgba(56, 189, 248, 0));
+  }
+}
+
+@keyframes logo-underline-sweep {
+  0% {
+    opacity: 0.1;
+    transform: scaleX(0.3);
+  }
+  30% {
+    opacity: 0.85;
+    transform: scaleX(1);
+  }
+  65% {
+    opacity: 0.7;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0.1;
+    transform: scaleX(0.3);
+  }
+}
+
+.logo-wordmark-glow {
+  animation: logo-text-glow 3s ease-in-out infinite;
+}
+
+.hero-title-glow {
+  text-shadow: 0 0 30px rgba(0, 212, 255, 0.9), 0 0 60px rgba(0, 212, 255, 0.55),
+    0 0 100px rgba(0, 82, 255, 0.35), 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+.glass-morphism-stage {
+  background: oklch(0.1 0.015 240 / 0.6);
+  border: 1px solid oklch(0.68 0.28 200 / 0.25);
+  border-radius: 12px;
+  padding: 1.5rem;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 24px oklch(0.03 0.005 240 / 0.5), inset 0 1px 0
+    oklch(0.88 0.2 200 / 0.05);
+}
+
+.scrollytelling-card {
+  opacity: 0.5;
+  transform: scale(0.95);
+  border-left: 4px solid transparent;
+  transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.5s ease,
+    border-color 0.5s ease;
+}
+
+.scrollytelling-card-active {
+  opacity: 1;
+  transform: scale(1.0);
+  border-left: 4px solid oklch(0.68 0.28 200);
+  box-shadow: 0 0 32px oklch(0.68 0.28 200 / 0.18), 0 8px 32px
+    oklch(0.03 0.005 240 / 0.6), inset 0 1px 0 oklch(0.88 0.2 200 / 0.1);
+  background: oklch(0.12 0.018 240 / 0.75);
+  border-color: oklch(0.68 0.28 200 / 0.5);
+}
+
+.scrollytelling-timeline-line {
+  background: repeating-linear-gradient(
+    to bottom,
+    oklch(0.68 0.28 200 / 0.5) 0px,
+    oklch(0.68 0.28 200 / 0.5) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+  background-size: 2px 16px;
+  animation: timeline-flow 1s linear infinite;
+}
+
+@keyframes timeline-flow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollytelling-card {
+    opacity: 1;
+    transform: scale(1);
+  }
+  .scrollytelling-timeline-line {
+    animation: none;
+  }
+}
+
+/* ── Neon Glow Keyframes ── */
+@keyframes neon-glow-cyan {
+  0%,
+  100% {
+    box-shadow: 0 0 5px oklch(0.68 0.28 200 / 0.3), 0 0 20px
+      oklch(0.68 0.28 200 / 0.15);
+  }
+  50% {
+    box-shadow: 0 0 10px oklch(0.68 0.28 200 / 0.5), 0 0 40px
+      oklch(0.68 0.28 200 / 0.25);
+  }
+}
+
+@keyframes neon-glow-amber {
+  0%,
+  100% {
+    box-shadow: 0 0 5px oklch(0.75 0.18 85 / 0.3), 0 0 20px
+      oklch(0.75 0.18 85 / 0.15);
+  }
+  50% {
+    box-shadow: 0 0 10px oklch(0.75 0.18 85 / 0.5), 0 0 40px
+      oklch(0.75 0.18 85 / 0.25);
+  }
+}
+
+@keyframes neon-glow-purple {
+  0%,
+  100% {
+    box-shadow: 0 0 5px oklch(0.65 0.2 300 / 0.3), 0 0 20px
+      oklch(0.65 0.2 300 / 0.15);
+  }
+  50% {
+    box-shadow: 0 0 10px oklch(0.65 0.2 300 / 0.5), 0 0 40px
+      oklch(0.65 0.2 300 / 0.25);
+  }
+}
+
+@keyframes neon-glow-green {
+  0%,
+  100% {
+    box-shadow: 0 0 5px oklch(0.7 0.18 145 / 0.3), 0 0 20px
+      oklch(0.7 0.18 145 / 0.15);
+  }
+  50% {
+    box-shadow: 0 0 10px oklch(0.7 0.18 145 / 0.5), 0 0 40px
+      oklch(0.7 0.18 145 / 0.25);
+  }
+}
+
+@keyframes neon-glow-rose {
+  0%,
+  100% {
+    box-shadow: 0 0 5px oklch(0.65 0.2 25 / 0.3), 0 0 20px
+      oklch(0.65 0.2 25 / 0.15);
+  }
+  50% {
+    box-shadow: 0 0 10px oklch(0.65 0.2 25 / 0.5), 0 0 40px
+      oklch(0.65 0.2 25 / 0.25);
+  }
+}
+
+@keyframes neon-glow-blue {
+  0%,
+  100% {
+    box-shadow: 0 0 5px oklch(0.6 0.22 250 / 0.3), 0 0 20px
+      oklch(0.6 0.22 250 / 0.15);
+  }
+  50% {
+    box-shadow: 0 0 10px oklch(0.6 0.22 250 / 0.5), 0 0 40px
+      oklch(0.6 0.22 250 / 0.25);
+  }
+}
+
+@keyframes neon-glow-orange {
+  0%,
+  100% {
+    box-shadow: 0 0 5px oklch(0.72 0.18 55 / 0.3), 0 0 20px
+      oklch(0.72 0.18 55 / 0.15);
+  }
+  50% {
+    box-shadow: 0 0 10px oklch(0.72 0.18 55 / 0.5), 0 0 40px
+      oklch(0.72 0.18 55 / 0.25);
+  }
+}
+
+/* ── Neon Glow Utility Classes ── */
+.neon-glow-cyan {
+  animation: neon-glow-cyan 2s ease-in-out infinite;
+}
+.neon-glow-amber {
+  animation: neon-glow-amber 2s ease-in-out infinite;
+}
+.neon-glow-purple {
+  animation: neon-glow-purple 2s ease-in-out infinite;
+}
+.neon-glow-green {
+  animation: neon-glow-green 2s ease-in-out infinite;
+}
+.neon-glow-rose {
+  animation: neon-glow-rose 2s ease-in-out infinite;
+}
+.neon-glow-blue {
+  animation: neon-glow-blue 2s ease-in-out infinite;
+}
+.neon-glow-orange {
+  animation: neon-glow-orange 2s ease-in-out infinite;
 }

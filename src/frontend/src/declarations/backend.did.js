@@ -8,10 +8,110 @@
 
 import { IDL } from '@icp-sdk/core/candid';
 
-export const idlService = IDL.Service({});
+export const ServiceId = IDL.Text;
+export const ContentItem = IDL.Record({
+  'title' : IDL.Text,
+  'body' : IDL.Text,
+  'icon' : IDL.Opt(IDL.Text),
+});
+export const Timestamp = IDL.Int;
+export const Metric = IDL.Record({
+  'title' : IDL.Text,
+  'value' : IDL.Text,
+  'unit' : IDL.Opt(IDL.Text),
+});
+export const Practice = IDL.Record({
+  'id' : ServiceId,
+  'useCases' : IDL.Vec(ContentItem),
+  'capabilities' : IDL.Vec(ContentItem),
+  'tagline' : IDL.Text,
+  'name' : IDL.Text,
+  'createdAt' : Timestamp,
+  'overview' : IDL.Text,
+  'technologies' : IDL.Vec(IDL.Text),
+  'benefits' : IDL.Vec(Metric),
+});
+export const ServiceCategory = IDL.Variant({
+  'strategic' : IDL.Null,
+  'primary' : IDL.Null,
+  'technology' : IDL.Null,
+  'practice' : IDL.Null,
+});
+export const Service = IDL.Record({
+  'id' : ServiceId,
+  'keyCapabilities' : IDL.Vec(ContentItem),
+  'metrics' : IDL.Vec(Metric),
+  'tagline' : IDL.Text,
+  'name' : IDL.Text,
+  'createdAt' : Timestamp,
+  'description' : IDL.Text,
+  'category' : ServiceCategory,
+});
+
+export const idlService = IDL.Service({
+  'getPractice' : IDL.Func([ServiceId], [IDL.Opt(Practice)], ['query']),
+  'getService' : IDL.Func([ServiceId], [IDL.Opt(Service)], ['query']),
+  'listPractices' : IDL.Func([], [IDL.Vec(Practice)], ['query']),
+  'listServices' : IDL.Func(
+      [IDL.Opt(ServiceCategory)],
+      [IDL.Vec(Service)],
+      ['query'],
+    ),
+});
 
 export const idlInitArgs = [];
 
-export const idlFactory = ({ IDL }) => { return IDL.Service({}); };
+export const idlFactory = ({ IDL }) => {
+  const ServiceId = IDL.Text;
+  const ContentItem = IDL.Record({
+    'title' : IDL.Text,
+    'body' : IDL.Text,
+    'icon' : IDL.Opt(IDL.Text),
+  });
+  const Timestamp = IDL.Int;
+  const Metric = IDL.Record({
+    'title' : IDL.Text,
+    'value' : IDL.Text,
+    'unit' : IDL.Opt(IDL.Text),
+  });
+  const Practice = IDL.Record({
+    'id' : ServiceId,
+    'useCases' : IDL.Vec(ContentItem),
+    'capabilities' : IDL.Vec(ContentItem),
+    'tagline' : IDL.Text,
+    'name' : IDL.Text,
+    'createdAt' : Timestamp,
+    'overview' : IDL.Text,
+    'technologies' : IDL.Vec(IDL.Text),
+    'benefits' : IDL.Vec(Metric),
+  });
+  const ServiceCategory = IDL.Variant({
+    'strategic' : IDL.Null,
+    'primary' : IDL.Null,
+    'technology' : IDL.Null,
+    'practice' : IDL.Null,
+  });
+  const Service = IDL.Record({
+    'id' : ServiceId,
+    'keyCapabilities' : IDL.Vec(ContentItem),
+    'metrics' : IDL.Vec(Metric),
+    'tagline' : IDL.Text,
+    'name' : IDL.Text,
+    'createdAt' : Timestamp,
+    'description' : IDL.Text,
+    'category' : ServiceCategory,
+  });
+  
+  return IDL.Service({
+    'getPractice' : IDL.Func([ServiceId], [IDL.Opt(Practice)], ['query']),
+    'getService' : IDL.Func([ServiceId], [IDL.Opt(Service)], ['query']),
+    'listPractices' : IDL.Func([], [IDL.Vec(Practice)], ['query']),
+    'listServices' : IDL.Func(
+        [IDL.Opt(ServiceCategory)],
+        [IDL.Vec(Service)],
+        ['query'],
+      ),
+  });
+};
 
 export const init = ({ IDL }) => { return []; };

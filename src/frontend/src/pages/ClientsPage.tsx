@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { CheckCircle2, Info } from "lucide-react";
 import type React from "react";
+import FlashOverlay from "../components/FlashOverlay";
 import PageHero from "../components/PageHero";
 import TestimonialsSection from "../components/TestimonialsSection";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
@@ -52,7 +53,7 @@ const clientLogos = [
 function EnterpriseLogoCard({ logo }: { logo: (typeof clientLogos)[0] }) {
   return (
     <div
-      className="flex shrink-0 flex-col items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-6 py-4 shadow-sm transition-all duration-300 hover:shadow-[0_0_18px_4px_rgba(56,189,248,0.28)] hover:border-sky-300 hover:-translate-y-0.5 cursor-default min-w-[160px]"
+      className="flex shrink-0 flex-col items-center justify-center gap-2 rounded-xl backdrop-blur-sm bg-white/5 border border-white/5 px-6 py-4 transition-all duration-300 hover:shadow-[0_0_20px_rgba(59,130,246,0.5)] hover:border-white/10 hover:-translate-y-0.5 cursor-default min-w-[160px]"
       style={{ minHeight: 80 }}
     >
       <div
@@ -61,10 +62,7 @@ function EnterpriseLogoCard({ logo }: { logo: (typeof clientLogos)[0] }) {
       >
         {logo.abbr}
       </div>
-      <span
-        className="text-[11px] font-bold tracking-wide uppercase"
-        style={{ color: logo.textColor }}
-      >
+      <span className="text-[11px] font-bold tracking-wide uppercase text-white/80">
         {logo.name}
       </span>
     </div>
@@ -76,10 +74,9 @@ export default function ClientsPage() {
   const logosSection = useScrollAnimation({ threshold: 0.1 });
   const ctaSection = useScrollAnimation({ threshold: 0.2 });
 
-  // Duplicate for seamless marquee
-
   return (
-    <div>
+    <div className="relative">
+      <FlashOverlay />
       <PageHero
         imageSrc="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=1920&q=80"
         title="Our Clients"
@@ -142,7 +139,7 @@ export default function ClientsPage() {
               <div
                 key={cert.label}
                 data-ocid={`clients.cert_badge.${i + 1}`}
-                className="group relative flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/5 px-5 py-2.5 text-sm font-semibold text-sky-400 transition-all duration-200 hover:border-sky-400/60 hover:bg-sky-500/10 cursor-default"
+                className="group relative flex items-center gap-2 rounded-full backdrop-blur-sm bg-white/5 border border-white/5 px-5 py-2.5 text-sm font-semibold text-sky-400 transition-all duration-200 hover:border-white/10 hover:shadow-[0_0_16px_rgba(59,130,246,0.4)] cursor-default"
                 style={{ transitionDelay: `${i * 80}ms` }}
               >
                 <CheckCircle2 className="h-4 w-4 shrink-0 text-sky-400" />

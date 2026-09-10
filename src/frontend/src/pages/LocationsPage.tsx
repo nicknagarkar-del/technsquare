@@ -1,11 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import { Globe, MapPin, Users } from "lucide-react";
+import { motion } from "motion/react";
 import type React from "react";
-import ServiceScene3D from "../components/3d/ServiceScene3D";
 import PageHero from "../components/PageHero";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
-import { useStaggerAnimation } from "../hooks/useStaggerAnimation";
 
 const locations = [
   {
@@ -55,15 +54,13 @@ const stats = [
 
 export default function LocationsPage() {
   const statsSection = useScrollAnimation({ threshold: 0.1 });
-  const locationStagger = useStaggerAnimation(locations.length, {
-    staggerDelay: 130,
-  });
   const bannerSection = useScrollAnimation({ threshold: 0.2 });
 
   return (
-    <div>
+    <div className="relative">
       <PageHero
         imageSrc="/assets/generated/hero-locations.dim_1920x800.png"
+        scene3DType="locations"
         title="Global Delivery. Local Expertise."
         subtitle="With delivery centers across India, Asia Pacific, and North America, Technsquare provides 24/7 enterprise support, timezone-aligned teams, and regional compliance expertise wherever you operate."
         overlayColor="from-[#0a1628]/90 via-blue-900/70 to-blue-800/40"
@@ -112,46 +109,47 @@ export default function LocationsPage() {
             </p>
           </div>
 
-          <div
-            ref={locationStagger.ref as React.RefObject<HTMLDivElement>}
-            className="grid gap-8 md:grid-cols-2 lg:grid-cols-3"
-          >
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {locations.map((location, i) => (
-              <div
+              <motion.div
                 key={location.region}
                 data-ocid={`locations.card.${i + 1}`}
-                className={`${locationStagger.getItemClass(i)} trust-card group flex flex-col overflow-hidden rounded-lg`}
-                style={locationStagger.getItemStyle(i)}
+                className="group relative overflow-hidden rounded-2xl border border-white/5 bg-white/5 backdrop-blur-sm flex flex-col"
+                style={{ boxShadow: "0 0 20px rgba(59,130,246,0.15)" }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.55, delay: i * 0.12 }}
+                whileHover={{
+                  scale: 1.02,
+                  boxShadow: "0 0 32px rgba(59,130,246,0.4)",
+                }}
               >
-                <div className="relative h-48 overflow-hidden">
-                  <div style={{ height: "192px", overflow: "hidden" }}>
-                    <ServiceScene3D service={location.scene3d} />
-                  </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent" />
-                  <div className="absolute bottom-4 left-4 flex items-center space-x-2">
-                    <div className="pin-pulse flex h-8 w-8 items-center justify-center rounded-full bg-primary/90">
-                      <MapPin className="h-4 w-4 text-primary-foreground" />
+                {/* Region header */}
+                <div className="relative px-6 pt-6 pb-4 border-b border-white/5">
+                  <div className="flex items-center gap-3 mb-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/20 border border-primary/30">
+                      <MapPin className="h-5 w-5 text-primary" />
                     </div>
-                    <span className="font-semibold text-white drop-shadow">
+                    <h3 className="text-xl font-bold text-white">
                       {location.region}
-                    </span>
+                    </h3>
                   </div>
-                </div>
-
-                <div className="flex flex-1 flex-col p-6">
                   {/* City chips */}
-                  <div className="mb-3 flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2">
                     {location.cities.map((city) => (
                       <span
                         key={city}
-                        className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
+                        className="rounded-full border border-cyan-400/30 bg-cyan-400/10 px-3 py-1 text-xs font-semibold text-cyan-300"
                       >
                         {city}
                       </span>
                     ))}
                   </div>
+                </div>
 
-                  <p className="mb-4 text-sm text-muted-foreground">
+                <div className="flex flex-1 flex-col p-6">
+                  <p className="mb-4 text-sm leading-relaxed text-blue-100/75">
                     {location.description}
                   </p>
 
@@ -159,10 +157,10 @@ export default function LocationsPage() {
                   <ul className="mb-6 space-y-2">
                     {location.capabilities.map((cap) => (
                       <li key={cap} className="flex items-start gap-2 text-sm">
-                        <span className="mt-0.5 h-4 w-4 shrink-0 rounded-full bg-sky-500/20 text-sky-400 flex items-center justify-center text-[10px] font-bold">
+                        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-sky-500/20 text-[10px] font-bold text-sky-400">
                           ✓
                         </span>
-                        <span className="text-foreground/80">{cap}</span>
+                        <span className="text-foreground/85">{cap}</span>
                       </li>
                     ))}
                   </ul>
@@ -172,14 +170,14 @@ export default function LocationsPage() {
                       asChild
                       variant="outline"
                       size="sm"
-                      className="btn-secondary-outline w-full"
+                      className="w-full border-primary/40 bg-primary/5 text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200"
                       data-ocid={`locations.contact_office_button.${i + 1}`}
                     >
                       <Link to="/contact">Contact This Office</Link>
                     </Button>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>

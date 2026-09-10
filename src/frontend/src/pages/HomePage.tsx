@@ -13,6 +13,7 @@ import {
 import ServiceScene3D from "../components/3d/ServiceScene3D";
 import AnimatedTechnsquareLogo from "../components/AnimatedTechnsquareLogo";
 import PageHero from "../components/PageHero";
+import ScrollytellingFlow from "../components/ScrollytellingFlow";
 import ServiceImageCard from "../components/ServiceImageCard";
 import { useCountUp } from "../hooks/useCountUp";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
@@ -94,7 +95,7 @@ export default function HomePage() {
           title="Accelerate Digital Transformation with Global IT Talent & Expertise"
           subtitle="From enterprise app development to GCC setup, Technsquare delivers vetted global talent and Microsoft/Oracle expertise — on demand, on budget, on time."
           enableTypewriter
-          overlayColor="from-[#0a1628]/90 via-blue-900/70 to-blue-700/40"
+          overlayColor="from-[#0a1628]/70 via-[#0a1628]/40 to-transparent"
           accentClass="hero-accent-home"
           scene3DType="home"
         />
@@ -125,8 +126,19 @@ export default function HomePage() {
               Explore Our Services
             </Link>
           </div>
+          <Link
+            to="/locations"
+            className="pointer-events-auto mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary/90 underline-offset-4 hover:underline"
+            data-ocid="hero.view_global_presence_link"
+          >
+            <Globe2 className="h-4 w-4" />
+            View Global Presence
+          </Link>
         </div>
       </div>
+
+      {/* Scrollytelling Process Flow */}
+      <ScrollytellingFlow />
 
       {/* Value Proposition */}
       <section
@@ -349,6 +361,30 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Global Talent Distribution */}
+      <section className="section-padding bg-muted/20">
+        <div className="container">
+          <div className="mb-12 text-center">
+            <span className="mb-3 inline-block rounded-full bg-primary/10 px-4 py-1 text-sm font-semibold text-primary">
+              Global Reach
+            </span>
+            <h2 className="text-h2 mb-4 font-bold tracking-tight">
+              Global Talent Distribution
+            </h2>
+            <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+              Technsquare delivers talent across four continents — with deep
+              benches in India, Asia Pacific, and North America.
+            </p>
+          </div>
+          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+            <StatCounter target={45} suffix="%" label="India" />
+            <StatCounter target={30} suffix="%" label="Asia Pacific" />
+            <StatCounter target={25} suffix="%" label="North America" />
+            <StatCounter target={2000} suffix="+" label="Total Placements" />
+          </div>
+        </div>
+      </section>
+
       {/* Core Services */}
       <section
         ref={servicesSection.ref as React.RefObject<HTMLElement>}
@@ -403,23 +439,30 @@ export default function HomePage() {
                 link: "/services/staff-augmentation",
                 scene3DType: "staff-aug",
               },
-            ].map((svc, i) => (
-              <div
-                key={svc.title}
-                className={servicesStagger.getItemClass(i)}
-                style={servicesStagger.getItemStyle(i)}
-                data-ocid={`services.card.${i + 1}`}
-              >
-                <ServiceImageCard
-                  title={svc.title}
-                  tagline={svc.tagline}
-                  description={svc.description}
-                  imageSrc={svc.imageSrc}
-                  link={svc.link}
-                  scene3DType={svc.scene3DType}
-                />
-              </div>
-            ))}
+            ].map((svc, i) => {
+              const glowClass = [
+                "neon-glow-blue",
+                "neon-glow-purple",
+                "neon-glow-teal",
+              ][i];
+              return (
+                <div
+                  key={svc.title}
+                  className={`${servicesStagger.getItemClass(i)} ${glowClass}`}
+                  style={servicesStagger.getItemStyle(i)}
+                  data-ocid={`services.card.${i + 1}`}
+                >
+                  <ServiceImageCard
+                    title={svc.title}
+                    tagline={svc.tagline}
+                    description={svc.description}
+                    imageSrc={svc.imageSrc}
+                    link={svc.link}
+                    scene3DType={svc.scene3DType}
+                  />
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

@@ -13,8 +13,9 @@ export default function TechnsquareLogo({
   height = 40,
   className = "",
 }: TechnsquareLogoProps) {
-  // Preserve the ~4:1 aspect ratio (icon + wordmark side-by-side)
-  const width = Math.round(height * 4);
+  // Preserve the ~4.8:1 aspect ratio (icon + wordmark side-by-side)
+  // Extra width ensures the full 'Technsquare' wordmark (all 11 chars) is never clipped
+  const width = Math.round(height * 4.8);
   const iconSize = height;
 
   return (
@@ -29,6 +30,21 @@ export default function TechnsquareLogo({
       className={className}
     >
       <title id="technsquare-logo-title">Technsquare</title>
+      {/* Gradient definitions */}
+      <defs>
+        <linearGradient
+          id="logo-underline-grad"
+          x1="0%"
+          y1="0%"
+          x2="100%"
+          y2="0%"
+        >
+          <stop offset="0%" stopColor="#38bdf8" stopOpacity="0" />
+          <stop offset="30%" stopColor="#38bdf8" stopOpacity="0.9" />
+          <stop offset="60%" stopColor="#0ea5e9" stopOpacity="1" />
+          <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.2" />
+        </linearGradient>
+      </defs>
       {/* ── Icon block ── */}
       {/* Background circle */}
       <rect
@@ -116,18 +132,34 @@ export default function TechnsquareLogo({
       />
 
       {/* ── Wordmark ── */}
-      <text
-        x={iconSize + 10}
-        y={height * 0.68}
-        fontFamily="'Inter', 'Segoe UI', system-ui, sans-serif"
-        fontWeight="700"
-        fontSize={height * 0.46}
-        letterSpacing="0.01em"
-        fill="#ffffff"
-      >
-        Techn
-        <tspan fill="#38bdf8">square</tspan>
-      </text>
+      <g className="logo-wordmark-glow">
+        <text
+          x={iconSize + 10}
+          y={height * 0.68}
+          fontFamily="'Inter', 'Segoe UI', system-ui, sans-serif"
+          fontWeight="700"
+          fontSize={height * 0.46}
+          letterSpacing="0.01em"
+          fill="#ffffff"
+        >
+          Techn
+          <tspan fill="#38bdf8">square</tspan>
+        </text>
+
+        {/* Animated underline — sweeping shimmer beneath the wordmark */}
+        <rect
+          x={iconSize + 10}
+          y={height * 0.74}
+          width={width - iconSize - 14}
+          height={Math.max(1.5, height * 0.038)}
+          rx={height * 0.02}
+          fill="url(#logo-underline-grad)"
+          style={{
+            transformOrigin: `${iconSize + 10}px ${height * 0.74}px`,
+            animation: "logo-underline-sweep 3s ease-in-out infinite",
+          }}
+        />
+      </g>
     </svg>
   );
 }

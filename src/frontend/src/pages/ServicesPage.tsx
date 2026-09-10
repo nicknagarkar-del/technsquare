@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import {
   Blocks,
+  Boxes,
   Briefcase,
   Building2,
   CheckCircle2,
@@ -19,7 +20,9 @@ import {
   Zap,
 } from "lucide-react";
 import { motion } from "motion/react";
+import { useEffect, useState } from "react";
 import ServiceScene3D from "../components/3d/ServiceScene3D";
+import FlashOverlay from "../components/FlashOverlay";
 import PageHero from "../components/PageHero";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 import { useStaggerAnimation } from "../hooks/useStaggerAnimation";
@@ -237,6 +240,16 @@ const strategicServices = [
 
 // ─── Technology Services ────────────────────────────────────────────────────────
 
+const techServiceGlows = [
+  "neon-glow-blue",
+  "neon-glow-purple",
+  "neon-glow-teal",
+  "neon-glow-amber",
+  "neon-glow-green",
+  "neon-glow-rose",
+  "neon-glow-orange",
+];
+
 const techServices = [
   {
     title: "Microsoft Technologies",
@@ -346,6 +359,44 @@ const techServices = [
       { value: "3×", label: "Deployment Frequency Increase" },
     ],
   },
+  {
+    title: "AI Chip Deployment Practice",
+    icon: Cpu,
+    image: "/assets/generated/hero-ai-chip-deployment.dim_1920x800.jpg",
+    link: "/services/ai-chip-deployment",
+    description:
+      "End-to-end silicon deployment services — from AI infrastructure design and silicon optimisation to production pipeline engineering and managed post-launch operations. We bridge the gap between trained AI models and live silicon across automotive, telecom, healthcare, and consumer electronics verticals.",
+    keyServices: [
+      "AI Infrastructure Design — GPU, NPU, ASIC & FPGA platform selection",
+      "Silicon Optimisation — quantisation, kernel fusion & compiler tuning",
+      "Deployment Pipeline Engineering — MLOps, CI/CD & HIL validation",
+      "Post-Launch Managed Operations — 24/7 NOC, drift detection & fleet health",
+    ],
+    techStack: ["TensorRT", "NVIDIA Orin", "MLflow", "Kubernetes"],
+    outcomes: [
+      { value: "3× Faster", label: "Time-to-Production" },
+      { value: "60% Lower", label: "Inference Cost" },
+    ],
+  },
+  {
+    title: "SAP Enterprise Solutions",
+    icon: Boxes,
+    image: "/assets/generated/sap-enterprise.dim_1200x800.png",
+    link: "/services/sap-enterprise-solutions",
+    description:
+      "End-to-end SAP services spanning S/4HANA, BTP, SuccessFactors, and SAP AI. We design, implement, migrate, and manage SAP ecosystems for global enterprises — from finance and supply chain to HR and customer experience.",
+    keyServices: [
+      "SAP S/4HANA Implementation, Migration & Upgrade",
+      "SAP BTP — Extension, Integration & Low-Code Development",
+      "SAP SuccessFactors — Talent, Payroll & Workforce Analytics",
+      "SAP AI & Analytics Cloud — Predictive Insights & Automation",
+    ],
+    techStack: ["S/4HANA", "BTP", "SuccessFactors", "SAP Analytics Cloud"],
+    outcomes: [
+      { value: "40–60%", label: "Faster Financial Close" },
+      { value: "99.9%", label: "Cloud-Native Uptime" },
+    ],
+  },
 ];
 
 // ─── Sub-components ─────────────────────────────────────────────────────────────
@@ -384,6 +435,15 @@ function PrimaryServiceCard({
 }) {
   const Icon = service.icon;
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.08 });
+  // Neon glow on viewport entry (remove after 3 s)
+  const [showGlow, setShowGlow] = useState(false);
+  useEffect(() => {
+    if (isVisible) {
+      setShowGlow(true);
+      const t = setTimeout(() => setShowGlow(false), 3000);
+      return () => clearTimeout(t);
+    }
+  }, [isVisible]);
   const sceneType = primaryScene3DMap[service.title];
   const gradientClass =
     primaryServiceGradients[service.title] ??
@@ -422,7 +482,7 @@ function PrimaryServiceCard({
     <div
       ref={ref as React.RefObject<HTMLDivElement>}
       data-ocid={`services.primary.item.${index + 1}`}
-      className={`animate-on-scroll ${isVisible ? "is-visible" : ""} group relative overflow-hidden rounded-2xl shadow-xl ${cardHeight}`}
+      className={`animate-on-scroll ${isVisible ? "is-visible" : ""} group relative overflow-hidden rounded-2xl shadow-xl ${cardHeight} transition-[box-shadow] duration-300 ${showGlow ? "[box-shadow:0_0_0_2px_#00F0FF,0_0_24px_rgba(0,240,255,0.6)]" : ""}`}
     >
       {/* Background image */}
       <img
@@ -557,16 +617,36 @@ function TechServiceCard({
   index,
   getItemClass,
   getItemStyle,
+  glowClass,
 }: {
   service: (typeof techServices)[number];
   index: number;
   getItemClass: (i: number) => string;
   getItemStyle: (i: number) => React.CSSProperties;
+  glowClass: string;
 }) {
   const Icon = service.icon;
+  const { ref: techRef, isVisible: techVisible } = useScrollAnimation({
+    threshold: 0.08,
+  });
+  const [techGlow, setTechGlow] = useState(false);
+  useEffect(() => {
+    if (techVisible) {
+      setTechGlow(true);
+      const t = setTimeout(() => setTechGlow(false), 3000);
+      return () => clearTimeout(t);
+    }
+  }, [techVisible]);
   const sceneMap: Record<
     string,
-    "microsoft" | "oracle" | "ai-ml" | "semiconductor" | "software" | "cloud"
+    | "microsoft"
+    | "oracle"
+    | "ai-ml"
+    | "semiconductor"
+    | "software"
+    | "cloud"
+    | "ai"
+    | "sap"
   > = {
     "Microsoft Technologies": "microsoft",
     "Oracle Cloud Technologies": "oracle",
@@ -574,12 +654,15 @@ function TechServiceCard({
     "Semiconductor Services": "semiconductor",
     "Software Projects": "software",
     "Cloud & DevOps Services": "cloud",
+    "AI Chip Deployment Practice": "ai",
+    "SAP Enterprise Solutions": "sap",
   };
   const sceneType = sceneMap[service.title];
   return (
     <div
+      ref={techRef as React.RefObject<HTMLDivElement>}
       data-ocid={`services.tech.item.${index + 1}`}
-      className={`${getItemClass(index)} group overflow-hidden rounded-xl border border-border bg-card card-hover-lift flex flex-col`}
+      className={`${getItemClass(index)} group overflow-hidden rounded-xl border bg-card card-hover-lift flex flex-col transition-[box-shadow,border-color] duration-300 ${techGlow ? "border-[#00F0FF] [box-shadow:0_0_0_1px_#00F0FF,0_0_20px_rgba(0,240,255,0.5)]" : "border-border"} ${glowClass}`}
       style={getItemStyle(index)}
     >
       <div
@@ -659,6 +742,21 @@ function TechServiceCard({
             ))}
           </div>
         </div>
+
+        {"link" in service && service.link && (
+          <Button
+            type="button"
+            data-ocid={`services.tech.explore.${index + 1}`}
+            variant="outline"
+            asChild
+            className="btn-secondary-outline w-full mt-3"
+          >
+            <Link to={service.link as string}>
+              Explore Service
+              <ChevronRight className="ml-1 h-3.5 w-3.5" />
+            </Link>
+          </Button>
+        )}
       </div>
     </div>
   );
@@ -688,6 +786,17 @@ function StrategicServiceCard({
   getItemStyle: (i: number) => React.CSSProperties;
 }) {
   const Icon = service.icon;
+  const { ref: stratRef, isVisible: stratVisible } = useScrollAnimation({
+    threshold: 0.08,
+  });
+  const [stratGlow, setStratGlow] = useState(false);
+  useEffect(() => {
+    if (stratVisible) {
+      setStratGlow(true);
+      const t = setTimeout(() => setStratGlow(false), 3000);
+      return () => clearTimeout(t);
+    }
+  }, [stratVisible]);
   const sceneType = strategicScene3DMap[service.title];
   const gradientClass =
     strategicServiceGradients[service.title] ??
@@ -695,8 +804,9 @@ function StrategicServiceCard({
 
   return (
     <div
+      ref={stratRef as React.RefObject<HTMLDivElement>}
       data-ocid={`services.strategic.item.${index + 1}`}
-      className={`${getItemClass(index)} group relative overflow-hidden rounded-2xl shadow-xl h-[480px]`}
+      className={`${getItemClass(index)} group relative overflow-hidden rounded-2xl shadow-xl h-[480px] transition-[box-shadow] duration-300 ${stratGlow ? "[box-shadow:0_0_0_2px_#00F0FF,0_0_28px_rgba(0,240,255,0.55)]" : ""}`}
       style={getItemStyle(index)}
     >
       {/* Background image */}
@@ -802,8 +912,6 @@ function StrategicServiceCard({
   );
 }
 
-// ─── Page ───────────────────────────────────────────────────────────────────────
-
 export default function ServicesPage() {
   const introSection = useScrollAnimation({ threshold: 0.05 });
   const techSection = useScrollAnimation({ threshold: 0.05 });
@@ -817,7 +925,8 @@ export default function ServicesPage() {
   const digitalSection = useScrollAnimation({ threshold: 0.05 });
 
   return (
-    <div>
+    <div className="relative">
+      <FlashOverlay />
       <PageHero
         imageSrc="/assets/generated/hero-services.dim_1920x800.png"
         title="Enterprise Technology Services That Deliver Results"
@@ -975,6 +1084,7 @@ export default function ServicesPage() {
                 index={i}
                 getItemClass={techStagger.getItemClass}
                 getItemStyle={techStagger.getItemStyle}
+                glowClass={techServiceGlows[i]}
               />
             ))}
           </div>

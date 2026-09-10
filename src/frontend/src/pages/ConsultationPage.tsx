@@ -189,8 +189,225 @@ export default function ConsultationPage() {
     }, 6000);
   };
 
+  // ── Circuit overlay SVG (full-page, pointer-events:none) ──
+  const CircuitOverlay = (
+    <div
+      style={{
+        position: "fixed",
+        inset: 0,
+        pointerEvents: "none",
+        zIndex: 0,
+        overflow: "hidden",
+      }}
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMid slice"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+        style={{
+          width: "100%",
+          height: "100%",
+          position: "absolute",
+          inset: 0,
+          opacity: 0.07,
+        }}
+      >
+        <line
+          x1="0"
+          y1="150"
+          x2="1440"
+          y2="150"
+          stroke="#00d4ff"
+          strokeWidth="1"
+          style={{ animation: "circuit-pulse 4s ease-in-out infinite" }}
+        />
+        <line
+          x1="0"
+          y1="300"
+          x2="1440"
+          y2="300"
+          stroke="#00d4ff"
+          strokeWidth="1"
+          style={{ animation: "circuit-pulse-offset 4s ease-in-out infinite" }}
+        />
+        <line
+          x1="0"
+          y1="450"
+          x2="1440"
+          y2="450"
+          stroke="#00d4ff"
+          strokeWidth="1"
+          style={{ animation: "circuit-pulse 4s ease-in-out 1s infinite" }}
+        />
+        <line
+          x1="0"
+          y1="600"
+          x2="1440"
+          y2="600"
+          stroke="#00d4ff"
+          strokeWidth="1"
+          style={{
+            animation: "circuit-pulse-offset 4s ease-in-out 0.5s infinite",
+          }}
+        />
+        <line
+          x1="0"
+          y1="750"
+          x2="1440"
+          y2="750"
+          stroke="#00d4ff"
+          strokeWidth="1"
+          style={{ animation: "circuit-pulse 5s ease-in-out 1.5s infinite" }}
+        />
+        <line
+          x1="180"
+          y1="0"
+          x2="180"
+          y2="900"
+          stroke="#00d4ff"
+          strokeWidth="1"
+          style={{
+            animation: "circuit-pulse-offset 5s ease-in-out 0.8s infinite",
+          }}
+        />
+        <line
+          x1="360"
+          y1="0"
+          x2="360"
+          y2="900"
+          stroke="#00d4ff"
+          strokeWidth="1"
+          style={{ animation: "circuit-pulse 4.5s ease-in-out infinite" }}
+        />
+        <line
+          x1="540"
+          y1="0"
+          x2="540"
+          y2="900"
+          stroke="#00d4ff"
+          strokeWidth="1"
+          style={{
+            animation: "circuit-pulse-offset 4.5s ease-in-out 1.2s infinite",
+          }}
+        />
+        <line
+          x1="720"
+          y1="0"
+          x2="720"
+          y2="900"
+          stroke="#00d4ff"
+          strokeWidth="1"
+          style={{ animation: "circuit-pulse 4s ease-in-out 0.4s infinite" }}
+        />
+        <line
+          x1="900"
+          y1="0"
+          x2="900"
+          y2="900"
+          stroke="#00d4ff"
+          strokeWidth="1"
+          style={{
+            animation: "circuit-pulse-offset 5s ease-in-out 1.8s infinite",
+          }}
+        />
+        <line
+          x1="1080"
+          y1="0"
+          x2="1080"
+          y2="900"
+          stroke="#00d4ff"
+          strokeWidth="1"
+          style={{ animation: "circuit-pulse 4.5s ease-in-out 0.6s infinite" }}
+        />
+        <line
+          x1="1260"
+          y1="0"
+          x2="1260"
+          y2="900"
+          stroke="#00d4ff"
+          strokeWidth="1"
+          style={{
+            animation: "circuit-pulse-offset 4s ease-in-out 2s infinite",
+          }}
+        />
+        <circle
+          cx="180"
+          cy="150"
+          r="3"
+          fill="#00d4ff"
+          style={{ animation: "circuit-glow 3s ease-in-out infinite" }}
+        />
+        <circle
+          cx="360"
+          cy="300"
+          r="3"
+          fill="#00d4ff"
+          style={{ animation: "circuit-glow-offset 3s ease-in-out infinite" }}
+        />
+        <circle
+          cx="720"
+          cy="450"
+          r="3"
+          fill="#00d4ff"
+          style={{
+            animation: "circuit-glow-offset 4s ease-in-out 0.3s infinite",
+          }}
+        />
+        <circle
+          cx="900"
+          cy="300"
+          r="3"
+          fill="#00d4ff"
+          style={{ animation: "circuit-glow 3s ease-in-out 1s infinite" }}
+        />
+        <circle
+          cx="1080"
+          cy="600"
+          r="3"
+          fill="#00d4ff"
+          style={{
+            animation: "circuit-glow-offset 3.5s ease-in-out 0.5s infinite",
+          }}
+        />
+        <line
+          x1="0"
+          y1="300"
+          x2="360"
+          y2="300"
+          stroke="#00d4ff"
+          strokeWidth="2"
+          strokeDasharray="60 200"
+          style={{ animation: "circuit-travel 6s linear infinite" }}
+        />
+        <line
+          x1="720"
+          y1="600"
+          x2="1440"
+          y2="600"
+          stroke="#00d4ff"
+          strokeWidth="2"
+          strokeDasharray="60 200"
+          style={{ animation: "circuit-travel 7s linear 1.5s infinite" }}
+        />
+        <line
+          x1="540"
+          y1="0"
+          x2="540"
+          y2="450"
+          stroke="#00d4ff"
+          strokeWidth="2"
+          strokeDasharray="60 200"
+          style={{ animation: "circuit-travel 6.5s linear 2s infinite" }}
+        />
+      </svg>
+    </div>
+  );
+
   return (
-    <div>
+    <div className="relative">
+      {CircuitOverlay}
       {/* Hero */}
       <PageHero
         imageSrc="/assets/generated/hero-contact.dim_1920x800.png"
@@ -201,10 +418,15 @@ export default function ConsultationPage() {
         scene3DType="gcc"
       />
 
-      {/* Trust Metrics */}
+      {/* Trust Metrics — glassmorphism neon grid */}
       <section
         ref={metricsSection.ref as React.RefObject<HTMLElement>}
-        className="bg-card border-b border-border py-14"
+        className="relative z-10 border-b py-14"
+        style={{
+          background: "rgba(10,22,40,0.75)",
+          borderColor: "rgba(59,130,246,0.3)",
+          backdropFilter: "blur(12px)",
+        }}
         data-ocid="consultation.metrics_section"
       >
         <div className="container">
@@ -220,13 +442,34 @@ export default function ConsultationPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="trust-card rounded-xl p-6 text-center"
+                className="rounded-xl p-6 text-center"
+                style={{
+                  background: "rgba(255,255,255,0.05)",
+                  border: "1px solid rgba(59,130,246,0.3)",
+                  backdropFilter: "blur(12px)",
+                  boxShadow: "0 0 20px rgba(59,130,246,0.12)",
+                }}
                 data-ocid={`consultation.metric.${i + 1}`}
               >
-                <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
-                  <metric.icon className="h-6 w-6 text-primary" />
+                <div
+                  className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full"
+                  style={{
+                    background: "rgba(59,130,246,0.15)",
+                    boxShadow: "0 0 12px rgba(0,212,255,0.3)",
+                  }}
+                >
+                  <metric.icon
+                    className="h-6 w-6"
+                    style={{ color: "#00d4ff" }}
+                  />
                 </div>
-                <p className="text-3xl font-extrabold tracking-tight text-foreground">
+                <p
+                  className="text-3xl font-extrabold tracking-tight"
+                  style={{
+                    color: "#00d4ff",
+                    textShadow: "0 0 12px rgba(0,212,255,0.5)",
+                  }}
+                >
                   {metric.value}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
@@ -241,7 +484,7 @@ export default function ConsultationPage() {
       {/* Consultation Form + Sidebar */}
       <section
         ref={formSection.ref as React.RefObject<HTMLElement>}
-        className="py-20"
+        className="relative z-10 py-20"
         data-ocid="consultation.form_section"
       >
         <div className="container">
@@ -250,8 +493,16 @@ export default function ConsultationPage() {
               formSection.isVisible ? "is-visible" : ""
             }`}
           >
-            {/* Left sidebar: value props */}
-            <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
+            {/* Left sidebar: glassmorphism */}
+            <div
+              className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start rounded-2xl p-6"
+              style={{
+                background: "rgba(255,255,255,0.04)",
+                border: "1px solid rgba(59,130,246,0.25)",
+                backdropFilter: "blur(14px)",
+                boxShadow: "0 0 28px rgba(59,130,246,0.1)",
+              }}
+            >
               <div>
                 <p className="mb-2 text-xs font-bold uppercase tracking-widest text-sky-400">
                   Why Technsquare
@@ -280,7 +531,14 @@ export default function ConsultationPage() {
                   </li>
                 ))}
               </ul>
-              <div className="rounded-lg border border-primary/20 bg-primary/5 p-5">
+              <div
+                className="rounded-lg p-5"
+                style={{
+                  background: "rgba(59,130,246,0.08)",
+                  border: "1px solid rgba(59,130,246,0.25)",
+                  boxShadow: "0 0 14px rgba(59,130,246,0.1)",
+                }}
+              >
                 <div className="flex items-center gap-3 mb-3">
                   <Award className="h-5 w-5 text-primary" />
                   <p className="text-sm font-semibold">Global Delivery</p>
@@ -335,10 +593,16 @@ export default function ConsultationPage() {
               </div>
             </div>
 
-            {/* Right: form */}
+            {/* Right: form — glassmorphism */}
             <div
-              className="rounded-xl border border-border bg-card p-8 shadow-trust"
-              style={{ transitionDelay: "0.15s" }}
+              className="rounded-2xl p-8"
+              style={{
+                background: "rgba(255,255,255,0.05)",
+                border: "1px solid rgba(59,130,246,0.3)",
+                backdropFilter: "blur(16px)",
+                boxShadow: "0 0 30px rgba(59,130,246,0.15)",
+                transitionDelay: "0.15s",
+              }}
             >
               {formSubmitted ? (
                 <div
@@ -620,10 +884,15 @@ export default function ConsultationPage() {
         </div>
       </section>
 
-      {/* What Happens Next */}
+      {/* What Happens Next — glassmorphism */}
       <section
         ref={nextStepsSection.ref as React.RefObject<HTMLElement>}
-        className="bg-muted/30 py-20"
+        className="relative z-10 py-20"
+        style={{
+          background: "rgba(10,22,40,0.6)",
+          borderTop: "1px solid rgba(59,130,246,0.2)",
+          backdropFilter: "blur(8px)",
+        }}
         data-ocid="consultation.next_steps_section"
       >
         <div className="container">
@@ -657,29 +926,61 @@ export default function ConsultationPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.12 }}
-                className="relative flex flex-col gap-4 rounded-xl border border-border bg-card p-7"
+                className="relative flex flex-col gap-4 rounded-2xl p-7"
+                style={{
+                  background: "rgba(255,255,255,0.05)",
+                  border: "1px solid rgba(59,130,246,0.3)",
+                  backdropFilter: "blur(14px)",
+                  boxShadow: "0 0 24px rgba(59,130,246,0.12)",
+                }}
                 data-ocid={`consultation.next_step.${i + 1}`}
               >
                 {i < whatHappensNext.length - 1 && (
-                  <span className="hidden md:block absolute top-10 -right-4 z-10 text-sky-500/50">
+                  <span
+                    className="hidden md:block absolute top-10 -right-4 z-10"
+                    style={{ color: "rgba(0,212,255,0.5)" }}
+                  >
                     <ArrowRight className="h-5 w-5" />
                   </span>
                 )}
                 <div className="flex items-start justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-sky-500/10">
-                    <step.icon className="h-6 w-6 text-sky-400" />
+                  {/* Neon numbered badge */}
+                  <div
+                    className="flex h-14 w-14 items-center justify-center rounded-full text-xl font-black"
+                    style={{
+                      background: "rgba(0,212,255,0.1)",
+                      border: "2px solid rgba(0,212,255,0.5)",
+                      color: "#00d4ff",
+                      boxShadow:
+                        "0 0 18px rgba(0,212,255,0.35), inset 0 0 10px rgba(0,212,255,0.1)",
+                    }}
+                  >
+                    {step.step}
                   </div>
                   <Badge
                     variant="outline"
-                    className="text-xs border-sky-500/30 text-sky-400"
+                    className="text-xs"
+                    style={{
+                      borderColor: "rgba(0,212,255,0.35)",
+                      color: "#00d4ff",
+                    }}
                   >
                     {step.badge}
                   </Badge>
                 </div>
-                <div>
-                  <p className="mb-1 text-xs font-bold uppercase tracking-widest text-sky-400">
+                <div className="flex items-center gap-2">
+                  <step.icon
+                    className="h-5 w-5 shrink-0"
+                    style={{ color: "#00d4ff" }}
+                  />
+                  <p
+                    className="text-xs font-bold uppercase tracking-widest"
+                    style={{ color: "#00d4ff" }}
+                  >
                     Step {step.step}
                   </p>
+                </div>
+                <div>
                   <h3 className="mb-2 text-lg font-bold">{step.title}</h3>
                   <p className="text-sm text-muted-foreground">
                     {step.description}

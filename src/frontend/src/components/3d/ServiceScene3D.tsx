@@ -1,6 +1,17 @@
 import { Float, OrbitControls, Stars } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Suspense, memo, useRef } from "react";
+import {
+  Suspense,
+  createContext,
+  memo,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import type { CSSProperties } from "react";
 import type { Group, Mesh, PointLight } from "three";
 
 type ServiceType =
@@ -10,6 +21,7 @@ type ServiceType =
   | "microsoft"
   | "oracle"
   | "ai-ml"
+  | "ai"
   | "semiconductor"
   | "software"
   | "cloud"
@@ -17,6 +29,7 @@ type ServiceType =
   | "eor"
   | "msp"
   | "digital"
+  | "sap"
   | "location-india"
   | "location-asia"
   | "location-na";
@@ -1393,6 +1406,140 @@ function LocationAsiaScene() {
   );
 }
 
+function SAPCentralSphere() {
+  const ref = useRef<Mesh>(null);
+  useFrame(({ clock }) => {
+    const t = clock.getElapsedTime();
+    if (ref.current) {
+      ref.current.rotation.y = t * 0.25;
+      ref.current.rotation.x = t * 0.12;
+      const s = 1 + Math.sin(t * 1.2) * 0.06;
+      ref.current.scale.setScalar(s);
+    }
+  });
+  return (
+    <mesh ref={ref}>
+      <sphereGeometry args={[0.9, 48, 48]} />
+      <meshStandardMaterial
+        color="#0A6FFF"
+        emissive="#002288"
+        emissiveIntensity={1.0}
+        metalness={0.85}
+        roughness={0.08}
+      />
+    </mesh>
+  );
+}
+
+function SAPModuleSpheres() {
+  const refs = useRef<(Mesh | null)[]>([]);
+  const count = 8;
+  const moduleData = Array.from({ length: count }, (_, i) => ({
+    baseAngle: (i / count) * Math.PI * 2,
+    r: 2.2 + (i % 3) * 0.35,
+    speed: 0.18 + i * 0.03,
+    yAmp: 0.25 + (i % 4) * 0.18,
+  }));
+  const colors = [
+    "#3B82F6", // ABAP blue
+    "#22c55e", // PP green
+    "#f59e0b", // SD amber
+    "#06b6d4", // MM cyan
+    "#a855f7", // FI purple
+    "#f43f5e", // CO rose
+    "#f97316", // HR orange
+    "#14b8a6", // CRM teal
+  ];
+  useFrame(({ clock }) => {
+    const t = clock.getElapsedTime();
+    refs.current.forEach((mesh, i) => {
+      if (!mesh) return;
+      const d = moduleData[i];
+      const a = d.baseAngle + t * d.speed;
+      mesh.position.x = Math.cos(a) * d.r;
+      mesh.position.y = Math.sin(t * 0.35 + i) * d.yAmp;
+      mesh.position.z = Math.sin(a) * d.r;
+      const pulse = 1 + Math.sin(t * 2 + i * 0.9) * 0.25;
+      mesh.scale.setScalar(pulse);
+    });
+  });
+  return (
+    <>
+      {colors.map((color, i) => (
+        <mesh
+          key={`sap-mod-${color}`}
+          ref={(el) => {
+            refs.current[i] = el;
+          }}
+        >
+          <sphereGeometry args={[0.18, 20, 20]} />
+          <meshStandardMaterial
+            color={color}
+            emissive={color}
+            emissiveIntensity={1.8}
+            metalness={0.7}
+            roughness={0.12}
+          />
+        </mesh>
+      ))}
+    </>
+  );
+}
+
+function SAPArcLines() {
+  const groupRef = useRef<Group>(null);
+  useFrame(({ clock }) => {
+    if (groupRef.current) {
+      groupRef.current.rotation.y = clock.getElapsedTime() * 0.08;
+    }
+  });
+
+  const count = 8;
+  const lines: {
+    start: [number, number, number];
+    end: [number, number, number];
+  }[] = [];
+  for (let i = 0; i < count; i++) {
+    const angle = (i / count) * Math.PI * 2;
+    const r = 2.2 + (i % 3) * 0.35;
+    lines.push({
+      start: [0, 0, 0],
+      end: [Math.cos(angle) * r, Math.sin(i * 1.1) * 0.4, Math.sin(angle) * r],
+    });
+  }
+
+  return (
+    <group ref={groupRef}>
+      {lines.map((line, _i) => {
+        const start = new Float32Array(line.start);
+        const end = new Float32Array(line.end);
+        const positions = new Float32Array([...start, ...end]);
+        return (
+          <lineSegments
+            key={`sap-arc-${line.start[0].toFixed(2)}-${line.start[2].toFixed(2)}`}
+          >
+            <bufferAttribute attach="geometry" args={[positions, 3]} />
+            <lineBasicMaterial color="#38bdf8" transparent opacity={0.35} />
+          </lineSegments>
+        );
+      })}
+    </group>
+  );
+}
+
+function SAPScene() {
+  return (
+    <>
+      <pointLight position={[4, 4, 4]} intensity={3} color="#0A6FFF" />
+      <pointLight position={[-4, -3, 3]} intensity={2} color="#3B82F6" />
+      <pointLight position={[0, 4, -3]} intensity={1.5} color="#06B6D4" />
+      <SAPCentralSphere />
+      <SAPModuleSpheres />
+      <SAPArcLines />
+    </>
+  );
+}
+
 function LocationNaScene() {
   const dots: [number, number, number][] = [
     [-0.6, 0.4, 0.8],
@@ -1432,6 +1579,8 @@ const ServiceSceneContent = memo(({ service }: { service: ServiceType }) => {
       return <OracleScene />;
     case "ai-ml":
       return <AiMlScene />;
+    case "ai":
+      return <SemiconductorScene />;
     case "semiconductor":
       return <SemiconductorScene />;
     case "software":
@@ -1446,6 +1595,8 @@ const ServiceSceneContent = memo(({ service }: { service: ServiceType }) => {
       return <MspScene />;
     case "digital":
       return <DigitalScene />;
+    case "sap":
+      return <SAPScene />;
     case "location-india":
       return <LocationIndiaScene />;
     case "location-asia":
@@ -1468,15 +1619,93 @@ const WIDE_FOV_SERVICES: ServiceType[] = [
   "gcc",
   "msp",
   "eor",
+  "sap",
 ];
+
+// Inner component that runs useFrame inside <Canvas>
+function EntranceGroup({
+  isVisible,
+  children,
+}: {
+  isVisible: boolean;
+  children: React.ReactNode;
+}) {
+  const groupRef = useRef<import("three").Group>(null);
+  const entranceRef = useRef(0);
+  const reducedMotion =
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  useFrame((_, delta) => {
+    if (!groupRef.current || reducedMotion) return;
+    if (isVisible && entranceRef.current < 1) {
+      entranceRef.current = Math.min(1, entranceRef.current + delta / 1.5);
+      const t = entranceRef.current;
+      const ease = 1 - (1 - t) ** 3;
+      groupRef.current.scale.setScalar(0.8 + 0.2 * ease);
+      groupRef.current.rotation.y = (-15 * (1 - ease) * Math.PI) / 180;
+    }
+  });
+
+  return <group ref={groupRef}>{children}</group>;
+}
 
 const ServiceScene3D = memo(
   ({ service, height = 480 }: ServiceScene3DProps) => {
     const isWide = WIDE_FOV_SERVICES.includes(service);
     const fov = isWide ? 50 : 65;
     const heightPx = `${height}px`;
+
+    // Intersection Observer for entrance visibility
+    const wrapperRef = useRef<HTMLDivElement>(null);
+    const [isVisible, setIsVisible] = useState(false);
+    useEffect(() => {
+      const el = wrapperRef.current;
+      if (!el) return;
+      const obs = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+            obs.disconnect();
+          }
+        },
+        { threshold: 0.1 },
+      );
+      obs.observe(el);
+      return () => obs.disconnect();
+    }, []);
+
+    const reducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Mouse parallax tilt state
+    const [tiltX, setTiltX] = useState(0);
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+      if (reducedMotion) return;
+      const rect = e.currentTarget.getBoundingClientRect();
+      const normalised = (e.clientX - rect.left) / rect.width - 0.5;
+      setTiltX(normalised * 8);
+    };
+    const handleMouseLeave = () => setTiltX(0);
+
+    const wrapperStyle: CSSProperties = {
+      width: "100%",
+      height: heightPx,
+      minHeight: "160px",
+      transform: reducedMotion
+        ? undefined
+        : `perspective(800px) rotateX(${tiltX}deg)`,
+      transition: "transform 0.15s ease-out",
+    };
+
     return (
-      <div style={{ width: "100%", height: heightPx, minHeight: "160px" }}>
+      <div
+        ref={wrapperRef}
+        style={wrapperStyle}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+      >
         <Suspense
           fallback={
             <div
@@ -1502,7 +1731,9 @@ const ServiceScene3D = memo(
               saturation={0}
               fade
             />
-            <ServiceSceneContent service={service} />
+            <EntranceGroup isVisible={isVisible}>
+              <ServiceSceneContent service={service} />
+            </EntranceGroup>
             <OrbitControls
               autoRotate
               autoRotateSpeed={isWide ? 0.8 : 1.2}

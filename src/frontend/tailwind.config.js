@@ -64,6 +64,7 @@ export default {
             },
             fontFamily: {
                 sans: [
+                    'Inter',
                     'DM Sans',
                     'system-ui',
                     '-apple-system',
@@ -73,9 +74,13 @@ export default {
                     'sans-serif'
                 ],
                 display: [
+                    'Plus Jakarta Sans',
                     'Space Grotesk',
-                    'DM Sans',
                     'system-ui',
+                    'sans-serif'
+                ],
+                heading: [
+                    'Plus Jakarta Sans',
                     'sans-serif'
                 ]
             },

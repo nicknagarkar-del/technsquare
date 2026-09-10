@@ -11,20 +11,20 @@ export default function SiteHeader() {
   const navItems = [
     { label: "Services", path: "/services" },
     { label: "Industries", path: "/industries" },
-    { label: "Locations", path: "/locations" },
-    { label: "Clients", path: "/clients" },
     { label: "AI Partners", path: "/ai-partners" },
+    { label: "Agentforce", path: "/agentforce" },
     { label: "QR Tools", path: "/qr-scanner" },
     { label: "Contact", path: "/contact" },
+    { label: "Locations", path: "/locations" },
+    { label: "Clients", path: "/clients" },
   ];
 
   const isActive = (path: string) =>
     currentPath === path || currentPath.startsWith(`${path}/`);
 
   return (
-    <header className="sticky top-0 z-50 w-full overflow-hidden border-b border-white/20">
+    <header className="sticky top-0 z-50 w-full overflow-visible border-b border-white/20">
       <div className="absolute inset-0 header-animated-bg" />
-      <div className="tech-pattern-overlay opacity-50" />
 
       <div className="container relative flex h-16 items-center justify-between gap-4">
         {/* Logo + tagline */}

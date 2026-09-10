@@ -1,24 +1,22 @@
 {
-  "overview": "Professional multi-page IT staff augmentation website for Technsquare, featuring enterprise-grade services, global locations, 3D graphics, and client-centric content targeting CTOs and CIOs.",
+  "overview": "Technsquare is a global IT staff augmentation and technology consulting site with an immersive 3D scrollytelling homepage experience featuring a wireframe globe, neural network visualization, and scroll-driven process flow.",
   "features": [
-    "Enterprise IT staff augmentation services",
-    "Microsoft, Oracle, AI/ML technology consulting",
-    "Global presence across India, Asia Pacific, and North America",
-    "Interactive 3D graphics and hover animations",
-    "Industry-specific solutions for Technology, Retail, Automotive, Healthcare, and Telecom",
-    "Client testimonials and trust signals",
-    "QR code tools",
-    "AI partners showcase",
-    "Dark/light mode toggle",
-    "Animated loading screen with Technsquare branding"
+    "3D wireframe globe hero with pulsing delivery center nodes at Hyderabad, Dubai, Singapore, and North America",
+    "Scroll-reactive neural network constellation that reveals as you scroll",
+    "4-stage scrollytelling process flow with glassmorphism cards and animated timeline",
+    "Enhanced scroll-reactive 3D geometry on Services, Industries, and Agentforce sections",
+    "Parallax depth effects responding to mouse movement",
+    "Adaptive performance with mobile optimization and WebGL fallback"
   ],
-  "category": "corporate-website",
+  "category": "landing-page",
   "tags": [
-    "it-consulting",
+    "3d",
+    "scrollytelling",
+    "tech-consulting",
     "staff-augmentation",
     "enterprise",
-    "technology",
-    "professional-services"
+    "react-three-fiber",
+    "webgl"
   ],
-  "last_updated": "2026-05-25T11:06:16.499Z"
+  "last_updated": "2026-06-09T12:07:29.271Z"
 }

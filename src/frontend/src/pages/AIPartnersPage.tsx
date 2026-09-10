@@ -15,6 +15,8 @@ import {
   Zap,
 } from "lucide-react";
 import { motion } from "motion/react";
+import type React from "react";
+import FlashOverlay from "../components/FlashOverlay";
 import PageHero from "../components/PageHero";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 import { useStaggerAnimation } from "../hooks/useStaggerAnimation";
@@ -223,7 +225,7 @@ function ToolCard({
   return (
     <div
       data-ocid={`ai-partners.${category.id}.item.${index + 1}`}
-      className={`${getItemClass(index)} group relative overflow-hidden rounded-xl border ${category.borderColor} bg-card card-hover-lift flex flex-col`}
+      className={`${getItemClass(index)} group relative overflow-hidden rounded-2xl border border-white/5 bg-white/5 backdrop-blur-sm card-hover-lift flex flex-col transition-all duration-300 hover:border-white/10 hover:shadow-[0_0_28px_rgba(59,130,246,0.35)]`}
       style={getItemStyle(index)}
     >
       {/* Top accent bar */}
@@ -239,7 +241,7 @@ function ToolCard({
               </span>
               <Badge
                 variant="outline"
-                className={`border-${category.color.replace("text-", "")}/40 ${category.bgColor} ${category.color} text-xs font-semibold`}
+                className={`${category.bgColor} ${category.color} border border-current/30 text-xs font-semibold shadow-[0_0_8px_currentColor] opacity-90`}
               >
                 {category.label}
               </Badge>
@@ -314,8 +316,6 @@ function ToolCard({
   );
 }
 
-// ─── Page ───────────────────────────────────────────────────────────────────────
-
 export default function AIPartnersPage() {
   const introSection = useScrollAnimation({ threshold: 0.05 });
   const sourcingSection = useScrollAnimation({ threshold: 0.05 });
@@ -334,9 +334,11 @@ export default function AIPartnersPage() {
   const ctaSection = useScrollAnimation({ threshold: 0.1 });
 
   return (
-    <div>
+    <div className="relative">
+      <FlashOverlay />
       <PageHero
         imageSrc="/assets/generated/hero-ai-partners.dim_1920x800.png"
+        scene3DType="ai-partners"
         title="AI Technology Partners"
         subtitle="Empowering Technsquare's delivery with intelligent AI tools across sourcing, delivery and client interaction"
         overlayColor="from-[#0a1628]/90 via-blue-900/70 to-indigo-800/40"
@@ -560,7 +562,7 @@ export default function AIPartnersPage() {
             {/* Glow ring */}
             <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-primary/20 via-cyan-500/10 to-indigo-500/5 blur-xl" />
 
-            <div className="relative rounded-xl border border-primary/20 bg-card/80 backdrop-blur-sm px-8 py-10">
+            <div className="relative rounded-xl border border-primary/20 bg-white/5 backdrop-blur-sm px-8 py-10">
               {/* Header */}
               <div className="mb-8 text-center">
                 <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-5 py-2 text-sm font-bold text-primary">
@@ -590,7 +592,7 @@ export default function AIPartnersPage() {
                       viewport={{ once: true }}
                       transition={{ duration: 0.5, delay: i * 0.15 }}
                       data-ocid={`ai-partners.recommended.item.${i + 1}`}
-                      className="group relative flex flex-col gap-4 rounded-xl border border-primary/25 bg-primary/5 p-6 transition-all duration-300 hover:border-primary/50 hover:bg-primary/10 hover:shadow-lg hover:shadow-primary/10"
+                      className="group relative flex flex-col gap-4 rounded-2xl border border-white/5 bg-white/5 backdrop-blur-sm p-6 transition-all duration-300 hover:border-white/10 hover:bg-white/10 hover:shadow-[0_0_28px_rgba(59,130,246,0.35)]"
                     >
                       {/* Number badge */}
                       <div className="absolute -top-3 -right-3 flex h-7 w-7 items-center justify-center rounded-full border border-primary/40 bg-primary text-xs font-bold text-primary-foreground shadow-lg">

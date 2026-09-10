@@ -1,4 +1,52 @@
 // Version: 1.0.0
+type ContentItem__387663833 = {body : Text; icon : ?Text; title : Text};
+type Data__80296667<K, V> =
+  {var count : Nat__1040412405; kvs : [var ?(K, V)]};
+type Internal__41346355<K, V> =
+  {children : [var ?Node__1000929467<K, V>]; data : Data__80296667<K, V>};
+type Leaf__712614010<K, V> = {data : Data__80296667<K, V>};
+type Metric__629245793 = {title : Text; unit : ?Text; value : Text};
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__1000929467<K, V> =
+  {#internal : Internal__41346355<K, V>; #leaf : Leaf__712614010<K, V>};
+type Practice__474978676 =
+  {
+    benefits : [Metric__629245793];
+    capabilities : [ContentItem__387663833];
+    createdAt : Timestamp__301639476;
+    id : ServiceId__320439494;
+    name : Text;
+    overview : Text;
+    tagline : Text;
+    technologies : [Text];
+    useCases : [ContentItem__387663833]
+  };
+type ServiceCategory__640576661 =
+  {#practice; #primary; #strategic; #technology};
+type ServiceId__271116140 = Text;
+type ServiceId__320439494 = ServiceId__271116140;
+type Service__980514341 =
+  {
+    category : ServiceCategory__640576661;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    id : ServiceId__320439494;
+    keyCapabilities : [ContentItem__387663833];
+    metrics : [Metric__629245793];
+    name : Text;
+    tagline : Text
+  };
+type Timestamp__301639476 = Int;
 actor {
-  
+  stable practices :
+    {
+      var root : Node__1000929467<ServiceId__320439494, Practice__474978676>;
+      var size : Nat__1040412405
+    };
+  stable services :
+    {
+      var root : Node__1000929467<ServiceId__320439494, Service__980514341>;
+      var size : Nat__1040412405
+    }
 };

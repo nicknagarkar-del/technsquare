@@ -1,10 +1,12 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "@tanstack/react-router";
 import {
+  ArrowRight,
   BarChart3,
   Car,
   ChevronRight,
   Cpu,
+  Factory,
   Globe,
   Layers,
   Radio,
@@ -186,8 +188,43 @@ export default function AutomotiveIndustryPage() {
   return (
     <div>
       <IndustryDetailPage data={data} />
+      {/* ── SAP Manufacturing Cross-Navigation ── */}
+      <section className="bg-[#070f1d] py-16">
+        <div className="container">
+          <div className="mx-auto max-w-4xl">
+            <div className="flex flex-col items-center gap-6 rounded-2xl border border-orange-500/20 bg-orange-500/[0.04] p-8 text-center backdrop-blur-sm transition-all duration-300 hover:border-orange-400/40 hover:bg-orange-500/[0.07] md:flex-row md:text-left">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-orange-500/15 ring-1 ring-orange-400/30">
+                <Factory className="h-8 w-8 text-orange-400" />
+              </div>
+              <div className="flex-1">
+                <p className="mb-1 text-xs font-semibold uppercase tracking-widest text-orange-400">
+                  SAP for Manufacturing
+                </p>
+                <h3 className="mb-2 text-xl font-bold text-white">
+                  Explore SAP Manufacturing &amp; Industry 4.0 Solutions
+                </h3>
+                <p className="text-sm leading-relaxed text-slate-300">
+                  Accelerate your smart factory journey with SAP S/4HANA
+                  Manufacturing, real-time production monitoring, IoT-driven
+                  predictive maintenance, and integrated supply chain
+                  visibility.
+                </p>
+              </div>
+              <Link
+                to="/services/sap-enterprise-solutions"
+                data-ocid="automotive.sap_crossnav_link"
+                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-orange-600 px-6 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-orange-500 hover:shadow-[0_0_20px_rgba(249,115,22,0.5)]"
+              >
+                View SAP Solutions
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── Talk to an Expert CTA ── */}
-      <section className="bg-[#0a1628] py-20 border-t border-blue-900/40">
+      <section className="bg-[#0a1628] py-20">
         <div className="container">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="mb-4 text-3xl font-bold tracking-tight text-white md:text-4xl">

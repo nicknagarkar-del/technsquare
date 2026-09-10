@@ -174,7 +174,7 @@ export default function TelecomIndustryPage() {
     <div>
       <IndustryDetailPage data={data} />
       {/* ── Talk to an Expert CTA ── */}
-      <section className="bg-[#0a1628] py-20 border-t border-blue-900/40">
+      <section className="bg-[#0a1628] py-20">
         <div className="container">
           <div className="mx-auto max-w-3xl text-center">
             <h2 className="mb-4 text-3xl font-bold tracking-tight text-white md:text-4xl">

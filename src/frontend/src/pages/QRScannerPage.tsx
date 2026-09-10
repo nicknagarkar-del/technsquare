@@ -12,6 +12,112 @@ import {
 } from "lucide-react";
 import QRCode from "qrcode";
 import { useCallback, useEffect, useRef, useState } from "react";
+import PageHero from "../components/PageHero";
+
+// --- Circuit Overlay ---
+
+const CIRCUIT_ANIM_CSS = `@keyframes qr-trace {
+  0% { stroke-dashoffset: 300; opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 0.7; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}`;
+
+function CircuitOverlay() {
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        position: "absolute",
+        inset: 0,
+        pointerEvents: "none",
+        zIndex: 0,
+        overflow: "hidden",
+      }}
+    >
+      <svg
+        width="100%"
+        height="100%"
+        aria-hidden="true"
+        xmlns="http://www.w3.org/2000/svg"
+        style={{ position: "absolute", inset: 0 }}
+      >
+        <defs>
+          <pattern
+            id="qr-circuit-grid"
+            x="0"
+            y="0"
+            width="60"
+            height="60"
+            patternUnits="userSpaceOnUse"
+          >
+            <path
+              d="M 60 0 L 0 0 0 60"
+              fill="none"
+              stroke="rgba(59,130,246,0.12)"
+              strokeWidth="0.5"
+            />
+          </pattern>
+          <pattern
+            id="qr-circuit-dots"
+            x="0"
+            y="0"
+            width="60"
+            height="60"
+            patternUnits="userSpaceOnUse"
+          >
+            <circle cx="0" cy="0" r="1.2" fill="rgba(0,212,255,0.18)" />
+            <circle cx="60" cy="0" r="1.2" fill="rgba(0,212,255,0.18)" />
+            <circle cx="0" cy="60" r="1.2" fill="rgba(0,212,255,0.18)" />
+          </pattern>
+          <style>{CIRCUIT_ANIM_CSS}</style>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#qr-circuit-grid)" />
+        <rect width="100%" height="100%" fill="url(#qr-circuit-dots)" />
+        <line
+          x1="120"
+          y1="0"
+          x2="120"
+          y2="100%"
+          stroke="rgba(0,212,255,0.18)"
+          strokeWidth="1"
+          strokeDasharray="40 260"
+          style={{ animation: "qr-trace 3.5s ease-in-out infinite" }}
+        />
+        <line
+          x1="360"
+          y1="0"
+          x2="360"
+          y2="100%"
+          stroke="rgba(59,130,246,0.18)"
+          strokeWidth="1"
+          strokeDasharray="60 240"
+          style={{ animation: "qr-trace 4.2s ease-in-out infinite 1.3s" }}
+        />
+        <line
+          x1="0"
+          y1="180"
+          x2="100%"
+          y2="180"
+          stroke="rgba(0,212,255,0.14)"
+          strokeWidth="1"
+          strokeDasharray="50 250"
+          style={{ animation: "qr-trace 5s ease-in-out infinite 0.6s" }}
+        />
+        <line
+          x1="0"
+          y1="420"
+          x2="100%"
+          y2="420"
+          stroke="rgba(59,130,246,0.14)"
+          strokeWidth="1"
+          strokeDasharray="80 220"
+          style={{ animation: "qr-trace 4.8s ease-in-out infinite 2s" }}
+        />
+      </svg>
+    </div>
+  );
+}
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 
@@ -464,43 +570,25 @@ function QRGeneratorTab() {
 
 export default function QRScannerPage() {
   return (
-    <div className="min-h-screen bg-[#0a1628]">
+    <div className="relative min-h-screen bg-[#0a1628]">
+      <CircuitOverlay />
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-blue-900/40 bg-[#050f1e] py-16">
-        <div className="absolute inset-0">
-          <div className="tech-pattern-overlay opacity-30" />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59,130,246,0.18) 0%, transparent 70%)",
-            }}
-          />
-        </div>
-        <div className="container relative text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-500/10 ring-2 ring-blue-500/30">
-            <QrCode className="h-8 w-8 text-[#3B82F6]" />
-          </div>
-          <h1 className="mb-3 text-4xl font-bold tracking-tight text-white md:text-5xl">
-            QR Code{" "}
-            <span className="bg-gradient-to-r from-[#3B82F6] to-[#38bdf8] bg-clip-text text-transparent">
-              Tools
-            </span>
-          </h1>
-          <p className="mx-auto max-w-xl text-base text-white/60">
-            Scan &amp; generate QR codes for client onboarding, events, and
-            business cards — designed for Technsquare's global operations.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        imageSrc="/assets/generated/hero-qr.dim_1920x800.png"
+        title="QR Code Tools"
+        subtitle="Scan & generate QR codes for client onboarding, events, and business cards — designed for Technsquare's global operations."
+        overlayColor="from-[#0a1628]/90 via-blue-900/70 to-blue-700/40"
+        accentClass="hero-accent-qr"
+        scene3DType="qr"
+      />
 
       {/* Content */}
-      <section className="container py-12">
+      <section className="relative container py-12">
         <div className="mx-auto max-w-lg">
           <Tabs defaultValue="scanner" className="w-full">
             <TabsList
               data-ocid="qr_tools.tab"
-              className="mb-8 grid w-full grid-cols-2 rounded-xl bg-[#0c1f3f] p-1"
+              className="mb-8 grid w-full grid-cols-2 rounded-xl backdrop-blur-sm bg-white/5 border border-white/5 p-1"
             >
               <TabsTrigger
                 value="scanner"
@@ -519,17 +607,21 @@ export default function QRScannerPage() {
             </TabsList>
 
             <TabsContent value="scanner">
-              <QRScannerTab />
+              <div className="rounded-2xl backdrop-blur-sm bg-white/5 border border-white/5 p-6 shadow-[0_0_20px_rgba(59,130,246,0.15)]">
+                <QRScannerTab />
+              </div>
             </TabsContent>
             <TabsContent value="generator">
-              <QRGeneratorTab />
+              <div className="rounded-2xl backdrop-blur-sm bg-white/5 border border-white/5 p-6 shadow-[0_0_20px_rgba(59,130,246,0.15)]">
+                <QRGeneratorTab />
+              </div>
             </TabsContent>
           </Tabs>
         </div>
       </section>
 
       {/* Use cases strip */}
-      <section className="border-t border-blue-900/30 bg-[#060e1c] py-12">
+      <section className="relative bg-[#060e1c] py-12">
         <div className="container">
           <h2 className="mb-8 text-center text-xl font-semibold text-white">
             How Technsquare Uses QR Codes
@@ -559,7 +651,7 @@ export default function QRScannerPage() {
             ].map((item, i) => (
               <div
                 key={item.title}
-                className="rounded-xl border border-blue-900/30 bg-[#0a1628] p-5 transition-all hover:border-blue-500/40"
+                className="rounded-xl backdrop-blur-sm bg-white/5 border border-white/5 p-5 transition-all hover:border-white/10 hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] hover:-translate-y-0.5"
                 data-ocid={`qr_tools.use_case.${i + 1}`}
               >
                 <span className="mb-3 block text-2xl">{item.icon}</span>

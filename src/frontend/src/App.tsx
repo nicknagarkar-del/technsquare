@@ -1,3 +1,4 @@
+import GlobeViewPage from "@/pages/GlobeViewPage";
 import {
   RouterProvider,
   createRootRoute,
@@ -6,24 +7,33 @@ import {
 } from "@tanstack/react-router";
 import MarketingLayout from "./components/MarketingLayout";
 import AIPartnersPage from "./pages/AIPartnersPage";
+import AgentBuilderPage from "./pages/AgentBuilderPage";
+import { AgentforcePage } from "./pages/AgentforcePage";
+import AtlasReasoningEnginePage from "./pages/AtlasReasoningEnginePage";
 import ClientsPage from "./pages/ClientsPage";
 import ConsultationPage from "./pages/ConsultationPage";
 import ContactPage from "./pages/ContactPage";
+import DataCloudPage from "./pages/DataCloudPage";
 import HomePage from "./pages/HomePage";
 import IndustriesPage from "./pages/IndustriesPage";
 import LocationsPage from "./pages/LocationsPage";
+import MuleSoftPage from "./pages/MuleSoftPage";
+import OutOfBoxAgentsPage from "./pages/OutOfBoxAgentsPage";
 import QRScannerPage from "./pages/QRScannerPage";
 import ServicesPage from "./pages/ServicesPage";
+import SlackIntegrationPage from "./pages/SlackIntegrationPage";
 import AutomotiveIndustryPage from "./pages/industries/AutomotiveIndustryPage";
 import HealthcareIndustryPage from "./pages/industries/HealthcareIndustryPage";
 import RetailIndustryPage from "./pages/industries/RetailIndustryPage";
 import TechnologyIndustryPage from "./pages/industries/TechnologyIndustryPage";
 import TelecomIndustryPage from "./pages/industries/TelecomIndustryPage";
+import AIChipDeploymentPage from "./pages/services/AIChipDeploymentPage";
 import EORPage from "./pages/services/EORPage";
 import EnterpriseAppDevelopmentPage from "./pages/services/EnterpriseAppDevelopmentPage";
 import GlobalCapabilityCenterPage from "./pages/services/GlobalCapabilityCenterPage";
 import MasterServiceProviderPage from "./pages/services/MasterServiceProviderPage";
 import ProductEngineeringPage from "./pages/services/ProductEngineeringPage";
+import SAPEnterprisePage from "./pages/services/SAPEnterprisePage";
 import StaffAugmentationPage from "./pages/services/StaffAugmentationPage";
 
 const rootRoute = createRootRoute({
@@ -117,6 +127,16 @@ const mspRoute = createRoute({
   path: "/services/master-service-provider",
   component: MasterServiceProviderPage,
 });
+const aiChipDeploymentRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/services/ai-chip-deployment",
+  component: AIChipDeploymentPage,
+});
+const sapEnterpriseRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/services/sap-enterprise-solutions",
+  component: SAPEnterprisePage,
+});
 
 const technologyIndustryRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -148,6 +168,53 @@ const telecomIndustryRoute = createRoute({
   component: TelecomIndustryPage,
 });
 
+const agentforceRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/agentforce",
+  component: AgentforcePage,
+});
+const agentBuilderRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/agent-builder",
+  component: AgentBuilderPage,
+});
+
+const dataCloudRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/data-cloud",
+  component: DataCloudPage,
+});
+
+const muleSoftRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/mulesoft",
+  component: MuleSoftPage,
+});
+
+const atlasReasoningEngineRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/atlas-reasoning-engine",
+  component: AtlasReasoningEnginePage,
+});
+
+const slackIntegrationRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/slack-integration",
+  component: SlackIntegrationPage,
+});
+
+const outOfBoxAgentsRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/out-of-box-agents",
+  component: OutOfBoxAgentsPage,
+});
+
+const globeViewRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/globe-view",
+  component: GlobeViewPage,
+});
+
 const routeTree = rootRoute.addChildren([
   indexRoute,
   servicesRoute,
@@ -164,11 +231,21 @@ const routeTree = rootRoute.addChildren([
   gccRoute,
   eorRoute,
   mspRoute,
+  aiChipDeploymentRoute,
+  sapEnterpriseRoute,
   technologyIndustryRoute,
   retailIndustryRoute,
   automotiveIndustryRoute,
   healthcareIndustryRoute,
   telecomIndustryRoute,
+  agentforceRoute,
+  agentBuilderRoute,
+  dataCloudRoute,
+  muleSoftRoute,
+  atlasReasoningEngineRoute,
+  slackIntegrationRoute,
+  outOfBoxAgentsRoute,
+  globeViewRoute,
 ]);
 
 const router = createRouter({ routeTree });
